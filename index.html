@@ -1,27 +1,2476 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>5-in-1 Hook Vault Builder</title>
-    <meta
-      name="description"
-      content="Build scroll-stopping hooks, curiosity angles, and ready-to-record openers for videos, reels, carousels, and social posts."
-    />
-    <meta property="og:title" content="5-in-1 Hook Vault Builder" />
-    <meta
-      property="og:description"
-      content="Build scroll-stopping hooks, curiosity angles, and ready-to-record openers for videos, reels, carousels, and social posts."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en" data-theme="studio-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-in-1 Hook Vault Builder</title>
+  <meta name="description" content="Build scroll-stopping hooks, curiosity angles, and ready-to-record openers for videos, reels, carousels, and social posts." />
+  <meta property="og:title" content="5-in-1 Hook Vault Builder" />
+  <meta property="og:description" content="Build scroll-stopping hooks, curiosity angles, and ready-to-record openers for videos, reels, carousels, and social posts." />
+  <style>
+    :root,
+    [data-theme="studio-light"] {
+      --bg-canvas: #f6f7f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef1f5;
+      --bg-input: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #374151;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-fg: #ffffff;
+      --accent-soft: #eff6ff;
+      --good: #15803d;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
+    }
+
+    [data-theme="midnight-dark"] {
+      --bg-canvas: #0b101b;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-input: #0f172a;
+      --text-primary: #f3f4f6;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1f2937;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-fg: #082f49;
+      --accent-soft: #0c2438;
+      --good: #4ade80;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="cyber-neon"] {
+      --bg-canvas: #090714;
+      --bg-surface: #120f24;
+      --bg-subtle: #1c1738;
+      --bg-input: #0e0b1d;
+      --text-primary: #f5f3ff;
+      --text-secondary: #d8d0f5;
+      --text-muted: #9b8ec9;
+      --border-color: #2c2356;
+      --accent: #22d3ee;
+      --accent-hover: #06b6d4;
+      --accent-fg: #062129;
+      --accent-soft: #102a3b;
+      --good: #34d399;
+      --warn: #facc15;
+      --danger: #fb7185;
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="sunset-editorial"] {
+      --bg-canvas: #faf6f2;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3eae1;
+      --bg-input: #ffffff;
+      --text-primary: #1f1916;
+      --text-secondary: #4a3d36;
+      --text-muted: #7c6b61;
+      --border-color: #e6d8cc;
+      --accent: #c2410c;
+      --accent-hover: #9a3412;
+      --accent-fg: #ffffff;
+      --accent-soft: #ffedd5;
+      --good: #15803d;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --shadow-sm: 0 1px 2px rgba(31, 25, 22, 0.06);
+    }
+
+    [data-theme="obsidian-gold"] {
+      --bg-canvas: #101012;
+      --bg-surface: #18181b;
+      --bg-subtle: #242429;
+      --bg-input: #141417;
+      --text-primary: #fafafa;
+      --text-secondary: #d4d4d8;
+      --text-muted: #a1a1aa;
+      --border-color: #2d2d33;
+      --accent: #eab308;
+      --accent-hover: #ca8a04;
+      --accent-fg: #18181b;
+      --accent-soft: #29220e;
+      --good: #4ade80;
+      --warn: #f59e0b;
+      --danger: #f87171;
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="holo-mint"] {
+      --bg-canvas: #f0f9f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #dff2ec;
+      --bg-input: #ffffff;
+      --text-primary: #0d2620;
+      --text-secondary: #23473e;
+      --text-muted: #52786e;
+      --border-color: #c5e3da;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-fg: #ffffff;
+      --accent-soft: #ccfbf1;
+      --good: #15803d;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --shadow-sm: 0 1px 2px rgba(13, 38, 32, 0.05);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Navigation (3-zone layout) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      overflow-x: auto;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 6px 2px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-btn.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--accent);
+      color: var(--accent-fg);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-canvas);
+    }
+
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Workspace Toolbar */
+    .toolbar {
+      background-color: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .toolbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mode-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .mode-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mode-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .mode-tab.active {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .select-control,
+    .input-control,
+    .textarea-control {
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.875rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .select-control:focus,
+    .input-control:focus,
+    .textarea-control:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .input-control,
+    .textarea-control {
+      width: 100%;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .page-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    /* Two-column builder layout */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar-inner {
+        height: auto;
+        padding: 10px 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card + .card {
+      margin-top: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    /* Angle Selector Grid */
+    .angle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .angle-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .angle-btn {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .angle-btn.active {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Hook Strength & Retention Meter */
+    .meter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .meter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meter-bar-track {
+      height: 6px;
+      width: 100%;
+      background-color: var(--bg-subtle);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .meter-bar-fill {
+      height: 100%;
+      background-color: var(--accent);
+      border-radius: 4px;
+      transition: width 0.2s ease;
+    }
+
+    /* Segmented Tabs inside Output / Libraries */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background-color: var(--bg-subtle);
+      border-radius: 10px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .seg-btn.active {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Output Items */
+    .output-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .output-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .output-item:first-child {
+      padding-top: 4px;
+    }
+
+    .output-item:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .meta-line {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .hook-copy {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .hook-note {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .sub-block {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    /* Desk Companions (Mochi & Sesame) */
+    .pet-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .pet-avatars {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* 5x33 Library Grid */
+    .library-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 1100px) {
+      .library-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .library-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lib-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lib-card.locked {
+      opacity: 0.82;
+    }
+
+    .lib-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Vault Grid */
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .vault-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .tier-row {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-canvas);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      padding: 16px 20px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3-Zone Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#builder" class="brand" id="brandLink">5-in-1 Hook Vault Builder</a>
+
+      <nav class="nav-links" aria-label="Studio Sections">
+        <button type="button" class="nav-btn active" data-view="builder">Studio Builder</button>
+        <button type="button" class="nav-btn" data-view="libraries">5x33 Libraries (165)</button>
+        <button type="button" class="nav-btn" data-view="vault" id="navVaultBtn">Saved Vault (0)</button>
+        <button type="button" class="nav-btn" data-view="presets">JSON Presets</button>
+      </nav>
+
+      <button type="button" class="btn-primary" id="tierActionBtn">Free Tier · Unlock</button>
+    </div>
+  </header>
+
+  <!-- Workspace Mode + Theme Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="mode-strip" id="modeStrip" role="tablist" aria-label="5-in-1 Starter Modes"></div>
+
+      <div class="toolbar-controls">
+        <button type="button" class="btn-secondary" id="togglePetsBtn">Desk Pets: On</button>
+        <label for="themeSelect" class="field-label" style="margin:0;">Theme</label>
+        <select id="themeSelect" class="select-control" aria-label="Global Page Theme"></select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="main">
+
+    <!-- VIEW 1: STUDIO BUILDER -->
+    <section id="view-builder" class="view-panel active">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" id="activeModeTitle">Short-Form Video Studio</h1>
+          <p class="page-subtitle" id="activeModeSubtitle">Reels, TikTok, and Shorts built for the first 3 seconds.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;" id="proPresetsStrip"></div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Column: Builder Inputs + Meter + Desk Pets -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Hook &amp; Angle Studio Builder</h2>
+              <button type="button" class="btn-secondary" id="resetModeBtn">Reset Mode</button>
+            </div>
+
+            <div class="form-stack">
+              <div>
+                <label class="field-label" for="inputTopic">Core Topic / Niche</label>
+                <input type="text" id="inputTopic" class="input-control" placeholder="e.g. 3-second retention editing" />
+              </div>
+
+              <div>
+                <label class="field-label" for="inputViewer">Target Viewer / ICP</label>
+                <input type="text" id="inputViewer" class="input-control" placeholder="e.g. solo creators posting 3x/week" />
+              </div>
+
+              <div>
+                <label class="field-label" for="inputPain">Pain Point or Core Desire</label>
+                <input type="text" id="inputPain" class="input-control" placeholder="e.g. viewers scroll away before second 4" />
+              </div>
+
+              <div>
+                <span class="field-label">Hook Angle / Emotion</span>
+                <div class="angle-grid" id="angleGrid"></div>
+              </div>
+
+              <div>
+                <label class="field-label" for="inputPayoff">Payoff Promise</label>
+                <input type="text" id="inputPayoff" class="input-control" placeholder="e.g. double 3-second hold rate without fancy B-roll" />
+              </div>
+
+              <div class="form-row-2">
+                <div>
+                  <label class="field-label" for="inputVisual">Visual / On-Screen Text</label>
+                  <input type="text" id="inputVisual" class="input-control" placeholder="e.g. Stop losing second 3" />
+                </div>
+                <div>
+                  <label class="field-label" for="inputBroll">B-Roll / Framing Cue</label>
+                  <input type="text" id="inputBroll" class="input-control" placeholder="e.g. Tight crop-in on timeline edit" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hook Strength & Retention Meter -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Hook Strength &amp; Retention Meter</h2>
+              <span class="mono" style="font-weight:700; font-size:0.9375rem; color:var(--accent);" id="meterOverall">0 / 100</span>
+            </div>
+            <p class="hook-note" id="meterSummary">Evaluates clarity, curiosity tension, and 3-second spoken brevity on your lead hook.</p>
+            <div class="meter-grid">
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:0.75rem;">
+                  <span>Clarity</span>
+                  <span class="mono" id="scoreClarity">0%</span>
+                </div>
+                <div class="meter-bar-track"><div class="meter-bar-fill" id="barClarity" style="width:0%"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:0.75rem;">
+                  <span>Curiosity Gap</span>
+                  <span class="mono" id="scoreCuriosity">0%</span>
+                </div>
+                <div class="meter-bar-track"><div class="meter-bar-fill" id="barCuriosity" style="width:0%"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:0.75rem;">
+                  <span>3s Brevity</span>
+                  <span class="mono" id="scoreBrevity">0%</span>
+                </div>
+                <div class="meter-bar-track"><div class="meter-bar-fill" id="barBrevity" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desk Pets Companion Card (Mochi & Sesame) -->
+          <div class="card" id="deskPetsCard">
+            <div class="card-header">
+              <h2 class="card-title">Desk Pets · Mochi &amp; Sesame</h2>
+              <select id="petMoodSelect" class="select-control" style="padding:4px 8px; font-size:0.75rem;" aria-label="Select Pet Mood"></select>
+            </div>
+            <div class="pet-box">
+              <div class="pet-avatars" aria-hidden="true">
+                <!-- Mochi SVG -->
+                <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                  <rect width="48" height="48" rx="10" fill="#FEF3C7" />
+                  <path d="M12 18L16 9L22 15H26L32 9L36 18V31C36 35.4 32.4 39 28 39H20C15.6 39 12 35.4 12 31V18Z" fill="#FFFBEB" stroke="#92400E" stroke-width="2" stroke-linejoin="round" />
+                  <circle cx="19.5" cy="24.5" r="1.8" fill="#1C1917" />
+                  <circle cx="28.5" cy="24.5" r="1.8" fill="#1C1917" />
+                  <ellipse cx="24" cy="27.5" rx="2.2" ry="1.5" fill="#451A03" />
+                  <path d="M21.5 30.5C22.3 31.4 23.3 31.6 24 30.7C24.7 31.6 25.7 31.4 26.5 30.5" stroke="#451A03" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <!-- Sesame SVG -->
+                <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                  <rect width="48" height="48" rx="10" fill="#E2E8F0" />
+                  <path d="M12 19L15 9L21 15H27L33 9L36 19V31C36 35.4 32.4 39 28 39H20C15.6 39 12 35.4 12 31V19Z" fill="#334155" stroke="#0F172A" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M18 29C18 25.7 20.7 23 24 23C27.3 23 30 25.7 30 29V39H18V29Z" fill="#F8FAFC" />
+                  <circle cx="19.5" cy="22.5" r="1.8" fill="#F8FAFC" />
+                  <circle cx="28.5" cy="22.5" r="1.8" fill="#F8FAFC" />
+                  <ellipse cx="24" cy="26.8" rx="2" ry="1.4" fill="#0F172A" />
+                </svg>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div class="meta-line" id="petPromptMeta"></div>
+                <p style="margin:0 0 10px; font-size:0.875rem; font-weight:500;" id="petPromptText"></p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  <button type="button" class="btn-secondary" id="nextPetPromptBtn">Next Companion Prompt</button>
+                  <button type="button" class="btn-soft" id="applyPetNudgeBtn">Tighten &amp; Refresh Hook</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Multi-Format Live Output -->
+        <div>
+          <div class="card">
+            <div class="card-header" style="flex-wrap:wrap;">
+              <div class="segmented" id="outputTabs" role="tablist" aria-label="Output Formats">
+                <button type="button" class="seg-btn active" data-output="variations">Hook Variations</button>
+                <button type="button" class="seg-btn" data-output="voiceover">Voiceover + Text</button>
+                <button type="button" class="seg-btn" data-output="caption">DM / Caption</button>
+                <button type="button" class="seg-btn" data-output="ab">A/B Test Pack</button>
+                <button type="button" class="seg-btn" data-output="comments">Reply &amp; Pin Triggers</button>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-secondary" id="copyActiveOutputBtn">Copy Output</button>
+                <button type="button" class="btn-primary" id="saveLeadHookBtn">Save to Vault</button>
+              </div>
+            </div>
+
+            <div id="outputContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 5x33 LIBRARIES (165 CURATED ITEMS) -->
+    <section id="view-libraries" class="view-panel">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Complete 5x33 Hook &amp; Retention Libraries</h1>
+          <p class="page-subtitle">165 curated formulas, futuristic retention triggers, creator guardrails, custom blocks, and Mochi &amp; Sesame prompts.</p>
+        </div>
+        <div class="segmented" id="libraryTabs" role="tablist" aria-label="Library Categories">
+          <button type="button" class="seg-btn active" data-lib="core">33x Core</button>
+          <button type="button" class="seg-btn" data-lib="advance">33x Advance</button>
+          <button type="button" class="seg-btn" data-lib="extras">33x Extras</button>
+          <button type="button" class="seg-btn" data-lib="custom">33x Custom</button>
+          <button type="button" class="seg-btn" data-lib="pets">33x Desk Pets</button>
+        </div>
+      </div>
+
+      <div class="library-toolbar card" style="padding:14px 16px;">
+        <div style="flex:1; min-width:220px; max-width:380px;">
+          <input type="search" id="libSearchInput" class="input-control" placeholder="Search 165 library items by keyword, angle, or note..." aria-label="Search libraries" />
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;" id="libFilterChips"></div>
+      </div>
+
+      <div class="library-grid" id="libraryGrid"></div>
+    </section>
+
+    <!-- VIEW 3: SAVED VAULT -->
+    <section id="view-vault" class="view-panel">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Saved Hook Vault</h1>
+          <p class="page-subtitle">Auto-saved to your browser’s localStorage across sessions.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-primary" id="vaultSaveCurrentBtn">Save Active Hook</button>
+          <button type="button" class="btn-secondary" id="vaultClearBtn">Clear Vault</button>
+        </div>
+      </div>
+
+      <div id="vaultContainer"></div>
+    </section>
+
+    <!-- VIEW 4: JSON PRESETS -->
+    <section id="view-presets" class="view-panel">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">JSON Preset Import &amp; Export</h1>
+          <p class="page-subtitle">Back up or share your HandleVault builder state, custom 33x blocks, and saved hook vault.</p>
+        </div>
+      </div>
+
+      <div class="vault-grid">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:8px;">Export JSON Preset</h2>
+          <p class="page-subtitle" style="margin-bottom:16px;">Downloads a portable <code>.json</code> snapshot of your current studio settings, custom library edits, and saved vault.</p>
+          <button type="button" class="btn-primary" id="exportJsonBtn">Download Preset (.json)</button>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:8px;">Import JSON Preset</h2>
+          <p class="page-subtitle" style="margin-bottom:16px;">Load a previously exported HandleVault <code>.json</code> preset file into this studio immediately.</p>
+          <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="importJsonBtn">Choose JSON File</button>
+            <span id="importStatusMsg" style="font-size:0.8125rem; color:var(--accent);"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Ko-fi Unlock Modal -->
+  <div class="modal-backdrop" id="unlockModal" role="dialog" aria-modal="true" aria-labelledby="unlockModalTitle">
+    <div class="modal-dialog">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 class="card-title" id="unlockModalTitle" style="font-size:1.125rem;">HandleVault Unlock &amp; Access Tiers</h2>
+        <button type="button" class="btn-secondary" id="closeUnlockModalBtn" style="padding:4px 10px;">Close</button>
+      </div>
+
+      <p style="font-size:0.875rem; color:var(--text-secondary); margin:0 0 14px;">
+        Support HandleVault on Ko-fi to unlock Pro themes, extra starter presets, and full 5x33 commercial playbooks.
+      </p>
+
+      <div class="tier-row">
+        <div style="display:flex; justify-content:space-between; font-weight:600; font-size:0.875rem;">
+          <span>Starter Pro ($19)</span>
+          <span class="mono">HANDLEVAULT-PRO</span>
+        </div>
+        <p style="margin:4px 0 0; font-size:0.8125rem; color:var(--text-muted);">
+          Unlocks Cyber Neon Vault &amp; Sunset Editorial themes, Pro starter presets, and Pro hook packs (33x Advance library).
+        </p>
+      </div>
+
+      <div class="tier-row">
+        <div style="display:flex; justify-content:space-between; font-weight:600; font-size:0.875rem;">
+          <span>Business ($59)</span>
+          <span class="mono">VAULT33-BIZ</span>
+        </div>
+        <p style="margin:4px 0 0; font-size:0.8125rem; color:var(--text-muted);">
+          Unlocks everything in Starter Pro plus Obsidian Gold &amp; Holographic Mint themes and full 5x33 commercial playbooks &amp; agency workflows.
+        </p>
+      </div>
+
+      <div style="margin:16px 0;">
+        <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noreferrer" class="btn-soft" style="text-decoration:none;">
+          Get Unlock Key on Ko-fi (handlevaultofficial)
+        </a>
+      </div>
+
+      <form id="unlockForm" style="display:flex; gap:8px; margin-bottom:10px;">
+        <input type="text" id="unlockCodeInput" class="input-control mono" placeholder="Enter unlock code..." aria-label="Unlock code" />
+        <button type="submit" class="btn-primary">Unlock</button>
+      </form>
+      <p id="unlockFeedback" style="margin:0 0 14px; font-size:0.8125rem; min-height:18px;"></p>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border-color); font-size:0.8125rem;">
+        <span>Current Tier: <strong id="modalCurrentTier">Free</strong></span>
+        <button type="button" class="btn-secondary" id="resetTierBtn">Lock / Reset to Free</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>HandleVault #3 · 5-in-1 Hook Vault Builder · Auto-saved locally</span>
+      <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        <a href="https://handlevault-official.github.io/5in1-hook-vault-builder/" target="_blank" rel="noreferrer">GitHub Pages Studio</a>
+        <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noreferrer">Ko-fi: handlevaultofficial</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_STATE_KEY = 'hv_hook_vault_state_v3';
+      var STORAGE_UNLOCK_KEY = 'hv_hook_vault_unlocked';
+
+      var THEMES = [
+        { id: 'studio-light', label: 'Clean Studio Light (Free)', tier: 'free' },
+        { id: 'midnight-dark', label: 'Midnight Creator Dark (Free)', tier: 'free' },
+        { id: 'cyber-neon', label: 'Cyber Neon Vault (Pro)', tier: 'pro' },
+        { id: 'sunset-editorial', label: 'Sunset Editorial (Pro)', tier: 'pro' },
+        { id: 'obsidian-gold', label: 'Obsidian Gold (Business)', tier: 'business' },
+        { id: 'holo-mint', label: 'Holographic Mint (Business)', tier: 'business' }
+      ];
+
+      var STARTER_MODES = [
+        {
+          id: 'short-form',
+          label: '1. Short-Form Video',
+          title: 'Short-Form Video Studio (Reels / TikTok / Shorts)',
+          subtitle: 'Three-second verbal openers paired with tight on-screen text and visual motion.',
+          defaults: {
+            topic: '3-second retention editing',
+            viewer: 'solo creators posting 3x/week',
+            pain: 'viewers swipe away before second four',
+            angle: 'Curiosity',
+            payoff: 'hold 2x more viewers without fancy B-roll',
+            visual: 'Stop losing second 3',
+            broll: 'Punch-in 12% on timeline cut while reading line 1'
+          }
+        },
+        {
+          id: 'youtube',
+          label: '2. YouTube & Long-Form',
+          title: 'YouTube & Long-Form Openers',
+          subtitle: 'Title-to-intro alignment and 15-second retention bridges that stop early drop-off.',
+          defaults: {
+            topic: 'structuring a 12-minute deep dive',
+            viewer: 'niche YouTube educators',
+            pain: 'audience retention dips 40% in the first 30 seconds',
+            angle: 'Proof',
+            payoff: 'keep 65% of viewers through chapter two',
+            visual: 'The 15-second intro bridge',
+            broll: 'Show retention graph spike over clean desk framing'
+          }
+        },
+        {
+          id: 'carousel',
+          label: '3. Carousel & Thread Posts',
+          title: 'Carousel & Thread Post Openers',
+          subtitle: 'Slide-one cover headlines and slide-two tension bridges built for saves.',
+          defaults: {
+            topic: 'slide-one carousel cover headlines',
+            viewer: 'LinkedIn and IG brand builders',
+            pain: 'readers stop swiping on slide two',
+            angle: 'Contrarian',
+            payoff: 'turn passive scrollers into profile visitors',
+            visual: '4-line cover grid',
+            broll: 'High-contrast cover slide with directional arrow cue'
+          }
+        },
+        {
+          id: 'educational',
+          label: '4. Educational / Tutorial',
+          title: 'Educational & Tutorial Hooks',
+          subtitle: 'Problem-to-framework openers that make step-by-step teaching stick.',
+          defaults: {
+            topic: 'turning messy SOPs into 60-second lessons',
+            viewer: 'course creators and coaches',
+            pain: 'students tune out during long preambles',
+            angle: 'Story',
+            payoff: 'make beginners finish every step',
+            visual: '3-checkpoint lesson map',
+            broll: 'Top-down whiteboard or tablet sketch reveal'
+          }
+        },
+        {
+          id: 'offer',
+          label: '5. Offer & Lead-Gen',
+          title: 'Offer & Lead-Gen Hooks',
+          subtitle: 'Direct-response value hooks for checklists, audits, and DM keyword funnels.',
+          defaults: {
+            topic: '5-minute landing page conversion audit',
+            viewer: 'SaaS founders preparing a launch',
+            pain: 'spending on traffic that leaks at the headline',
+            angle: 'Urgency',
+            payoff: 'spot hidden sign-up leaks before launch day',
+            visual: 'Reply "VAULT" for checklist',
+            broll: 'Cursor zoom onto real hero CTA rewrite'
+          }
+        }
+      ];
+
+      var PRO_PRESETS = [
+        {
+          id: 'pro-agency',
+          label: 'Pro: Agency Audit Pack',
+          tier: 'pro',
+          state: {
+            mode: 'offer',
+            topic: 'client onboarding checklist teardown',
+            viewer: 'boutique creative agencies',
+            pain: 'losing 4 hours per client to messy email threads',
+            angle: 'Proof',
+            payoff: 'cut onboarding down to one 10-minute link',
+            visual: '1-page agency onboarding',
+            broll: 'Split-screen old inbox vs clean 1-page tracker'
+          }
+        },
+        {
+          id: 'pro-launch',
+          label: 'Pro: Product Launch Loop',
+          tier: 'pro',
+          state: {
+            mode: 'short-form',
+            topic: '7-day digital product launch sequence',
+            viewer: 'indie makers launching on Ko-fi or Gumroad',
+            pain: 'announcing once and hearing crickets',
+            angle: 'Urgency',
+            payoff: 'build daily launch curiosity without feeling salesy',
+            visual: 'Day 1 to Day 7 hook map',
+            broll: 'Flip desk calendar card into frame on word 2'
+          }
+        },
+        {
+          id: 'biz-sprint',
+          label: 'Business: Client 30-Hook Sprint',
+          tier: 'business',
+          state: {
+            mode: 'carousel',
+            topic: 'monthly 30-hook content matrix for retainer clients',
+            viewer: 'social media managers & retainers',
+            pain: 'running out of fresh angles by week two',
+            angle: 'Contrarian',
+            payoff: 'deliver 30 tested openers in one 45-minute sprint',
+            visual: '30 hooks in 45 minutes',
+            broll: 'Zoom into structured client hook matrix table'
+          }
+        }
+      ];
+
+      var ANGLES = ['Curiosity', 'Contrarian', 'Story', 'Proof', 'Urgency'];
+
+      // =========================================================================
+      // 1. 33x CORE HOOK FEATURES (All 33 explicit items)
+      // =========================================================================
+      var CORE_33 = [
+        { id: 'c01', num: 1, title: 'Silent Leak Opener', category: 'Curiosity', tier: 'free', angle: 'Curiosity', template: 'Most {viewer} lose results on {topic} in second two—here is the quiet fix.', note: 'Pause 0.3s at the dash to emphasize the shift.' },
+        { id: 'c02', num: 2, title: 'Anti-Advice Flip', category: 'Contrarian', tier: 'free', angle: 'Contrarian', template: 'Stop trying to fix {pain} the loud way—use {topic} to {payoff}.', note: 'Start with a physical desk reset (close laptop or flip card).' },
+        { id: 'c03', num: 3, title: 'Constraint Proof Lead', category: 'Proof', tier: 'free', angle: 'Proof', template: 'How {viewer} can {payoff} using {topic} without fancy gear.', note: 'Show the real result frame in the first 1.5 seconds.' },
+        { id: 'c04', num: 4, title: 'Three-Second Diagnostic', category: 'Curiosity', tier: 'free', angle: 'Curiosity', template: 'If {pain}, check this single detail in your {topic} first.', note: 'Point directly at the line or visual element.' },
+        { id: 'c05', num: 5, title: 'Open-Tab Question', category: 'Curiosity', tier: 'free', angle: 'Curiosity', template: 'Why do {viewer} still skip the easiest way to {payoff}?', note: 'Deliver calmly with genuine curiosity.' },
+        { id: 'c06', num: 6, title: 'Before & After Split', category: 'Proof', tier: 'free', angle: 'Proof', template: 'Old {topic} vs. clean {topic}—watch how fast {viewer} {payoff}.', note: 'Use a top/bottom split screen.' },
+        { id: 'c07', num: 7, title: '3-Part Checklist Frame', category: 'Listicle', tier: 'free', angle: 'Proof', template: 'Copy this 3-part {topic} checklist if you want to {payoff}.', note: 'Hold up 3 fingers or animate 3 clean lines.' },
+        { id: 'c08', num: 8, title: 'Micro-Story Confession', category: 'Story', tier: 'free', angle: 'Story', template: 'I struggled with {pain} until one {topic} tweak helped me {payoff}.', note: 'Keep setup under 8 words before the pivot.' },
+        { id: 'c09', num: 9, title: 'Specific Number Anchor', category: 'Listicle', tier: 'free', angle: 'Proof', template: '3 quick tweaks to {topic} so {viewer} stop dealing with {pain}.', note: 'Put the number in bold on-screen text.' },
+        { id: 'c10', num: 10, title: 'Hidden Friction Callout', category: 'Contrarian', tier: 'free', angle: 'Contrarian', template: 'The real reason {pain} is rarely effort—it is your {topic} sequence.', note: 'Great for carousel slide 1.' },
+        { id: 'c11', num: 11, title: 'Zero-Fluff Routine', category: 'Listicle', tier: 'free', angle: 'Proof', template: 'Everything {viewer} need for {topic}, trimmed into one 60-second routine.', note: 'Cut all "Hey guys" intros completely.' },
+        { id: 'c12', num: 12, title: 'Myth vs Reality Cross-Out', category: 'Contrarian', tier: 'free', angle: 'Contrarian', template: 'Everyone tells {viewer} to add more. Removing one step in {topic} helps you {payoff}.', note: 'Visually cross out the old rule.' },
+        { id: 'c13', num: 13, title: 'Live Teardown Opener', category: 'Proof', tier: 'free', angle: 'Proof', template: 'Let us rebuild a real {topic} draft right now so you can {payoff}.', note: 'Start mid-action with cursor moving.' },
+        { id: 'c14', num: 14, title: 'Quiet Truth Pattern Break', category: 'Contrarian', tier: 'free', angle: 'Contrarian', template: 'Quiet note for {viewer}: {topic} works better when it looks simpler.', note: 'Speak softer than typical feed videos.' },
+        { id: 'c15', num: 15, title: 'Time-Boxed Test', category: 'Urgency', tier: 'free', angle: 'Urgency', template: 'Can {viewer} actually {payoff} in 10 minutes using {topic}?', note: 'Add a real timer graphic on screen.' },
+        { id: 'c16', num: 16, title: 'Save-For-Later Map', category: 'Listicle', tier: 'free', angle: 'Urgency', template: 'Bookmark this {topic} map before your next post so you never hit {pain}.', note: 'Frame explicitly as a reusable reference.' },
+        { id: 'c17', num: 17, title: 'Draft Audit Ratio', category: 'Proof', tier: 'free', angle: 'Proof', template: 'I reviewed 20 {topic} drafts—17 shared the exact reason {pain}.', note: 'Back up the count with quick visual cuts.' },
+        { id: 'c18', num: 18, title: 'Post-Publish Reality', category: 'Curiosity', tier: 'free', angle: 'Curiosity', template: 'Nobody talks about what happens to {topic} right after {viewer} hit publish.', note: 'Move immediately into the first fix.' },
+        { id: 'c19', num: 19, title: 'Two-Word Swap', category: 'Proof', tier: 'free', angle: 'Proof', template: 'Swapping two words in your {topic} opener helps {viewer} {payoff}.', note: 'Highlight the swapped words in accent color.' },
+        { id: 'c20', num: 20, title: 'First-Step Clarity', category: 'Listicle', tier: 'free', angle: 'Curiosity', template: 'Start {topic} right here if {pain} keeps slowing you down.', note: 'Ideal for beginner tutorials.' },
+        { id: 'c21', num: 21, title: 'Direct ICP Callout', category: 'Urgency', tier: 'free', angle: 'Urgency', template: 'Built specifically for {viewer} tired of {pain}.', note: 'Lock relevance in the first 4 words.' },
+        { id: 'c22', num: 22, title: 'Reverse Engineering Rule', category: 'Contrarian', tier: 'free', angle: 'Contrarian', template: 'Write the ending of {topic} first if you truly want to {payoff}.', note: 'Explain why payoff-first sharpens hooks.' },
+        { id: 'c23', num: 23, title: 'Pre-Publish 3-Check Filter', category: 'Listicle', tier: 'free', angle: 'Proof', template: 'Run {topic} through these 3 checks before {viewer} publish anything.', note: 'Keep each check under 6 words on screen.' },
+        { id: 'c24', num: 24, title: 'No-Burnout Constraint', category: 'Story', tier: 'free', angle: 'Story', template: 'How {viewer} can {payoff} from {topic} without posting every single day.', note: 'Relieves audience fatigue instantly.' },
+        { id: 'c25', num: 25, title: 'Exact Structure Reveal', category: 'Curiosity', tier: 'free', angle: 'Curiosity', template: 'Here is the exact {topic} layout behind our cleanest win this month.', note: 'Place the layout card behind you.' },
+        { id: 'c26', num: 26, title: 'Cut the 30s Intro', category: 'Contrarian', tier: 'free', angle: 'Contrarian', template: 'You do not need a long intro for {topic}—you need this 6-word bridge.', note: 'Show cutting a bloated intro live.' },
+        { id: 'c27', num: 27, title: 'Viewer Mirror Question', category: 'Curiosity', tier: 'free', angle: 'Curiosity', template: 'Ever notice how {viewer} pause on {topic} only when the stake is crystal clear?', note: 'Direct camera eye contact.' },
+        { id: 'c28', num: 28, title: 'One-Page System', category: 'Listicle', tier: 'free', angle: 'Proof', template: 'Put your entire {topic} plan on one page to {payoff}.', note: 'Hold up a real printed 1-page sheet.' },
+        { id: 'c29', num: 29, title: 'Micro-Polish Upgrade', category: 'Proof', tier: 'free', angle: 'Proof', template: 'One small {topic} tweak that helps {viewer} {payoff} today.', note: 'Fast 20-second reel structure.' },
+        { id: 'c30', num: 30, title: 'Views Without Action Fix', category: 'Curiosity', tier: 'free', angle: 'Curiosity', template: 'Why {topic} gets impressions for {viewer}—but zero saves or replies.', note: 'Bridge attention directly to intent.' },
+        { id: 'c31', num: 31, title: 'Rapid A/B Split Opener', category: 'Proof', tier: 'free', angle: 'Proof', template: 'Same {topic}, two hooks—one helped {viewer} {payoff}, the other flopped.', note: 'Read Hook A and Hook B back to back.' },
+        { id: 'c32', num: 32, title: 'Deadline / Window Cue', category: 'Urgency', tier: 'free', angle: 'Urgency', template: 'Before your next {topic} goes live, fix the hidden leak causing {pain}.', note: 'Creates immediate pre-publish urgency.' },
+        { id: 'c33', num: 33, title: 'DM Keyword Offer Bridge', category: 'Urgency', tier: 'free', angle: 'Urgency', template: 'Want the {topic} template so you can {payoff}? Watch these 3 steps first.', note: 'Deliver real value before the CTA.' }
+      ];
+
+      // =========================================================================
+      // 2. 33x ADVANCE & FUTURISTIC ANGLES (All 33 explicit items)
+      // =========================================================================
+      var ADVANCE_33 = [
+        { id: 'a01', num: 1, title: 'Seamless Loop Tail-to-Head', category: 'Loop Mechanics', tier: 'free', angle: 'Story', template: '...and that single {topic} shift is why {viewer} never see {pain} again.', note: 'End your video mid-clause so it loops seamlessly back to word 1.' },
+        { id: 'a02', num: 2, title: 'Dual-Channel Visual/Audio Split', category: 'Retention', tier: 'free', angle: 'Curiosity', template: 'Watch the text on screen while I explain why {topic} solves {pain}.', note: 'On-screen text states the metric while VO tells the story.' },
+        { id: 'a03', num: 3, title: 'Zero-Preamble Cold Open', category: 'Retention', tier: 'free', angle: 'Urgency', template: 'Delete the first 4 seconds of your {topic}—start right at the payoff.', note: 'Jump straight into the demonstration on frame 0.' },
+        { id: 'a04', num: 4, title: 'AI Prompt-to-Hook Remix', category: 'AI Workflow', tier: 'free', angle: 'Proof', template: 'Feed your raw {topic} notes into 3 angles: curiosity, contrarian, and proof.', note: 'Test 3 distinct openers from 1 core body script.' },
+        { id: 'a05', num: 5, title: 'Predictive Drop-Off Anchor', category: 'Retention', tier: 'free', angle: 'Curiosity', template: 'Wait for step three of {topic}—that is where {viewer} usually {payoff}.', note: 'Plants a forward time-anchor around 0:20.' },
+        { id: 'a06', num: 6, title: 'Cross-Platform Atomizer', category: 'Multi-Platform', tier: 'free', angle: 'Proof', template: 'Turn one {topic} breakdown into a reel opener, carousel cover, and DM note.', note: 'One core insight adapted natively to 3 feeds.' },
+        { id: 'a07', num: 7, title: 'Comment-Seeded Open Loop', category: 'Interactive', tier: 'free', angle: 'Curiosity', template: 'I left the 4th {topic} shortcut out—guess which one helps {viewer} {payoff}.', note: 'Drives genuine debate in the comment thread.' },
+        { id: 'a08', num: 8, title: 'Micro-Tension Contrast Pair', category: 'Psychology', tier: 'free', angle: 'Contrarian', template: 'Not more posts on {topic}—better first 6 words so you {payoff}.', note: 'Binary "Not X — Y" phrasing lands in 1.2 seconds.' },
+        { id: 'a09', num: 9, title: 'Thumbnail-to-VO Echo Lock', category: 'YouTube', tier: 'free', angle: 'Proof', template: 'You clicked to {payoff}—here is the exact {topic} step inside 15 seconds.', note: 'Confirms click promise immediately without fluff.' },
+        { id: 'a10', num: 10, title: 'Slide-2 Cliffhanger Cut', category: 'Carousel', tier: 'free', angle: 'Curiosity', template: 'Most {viewer} fail {topic} because of slide 2—swipe to see the fix.', note: 'Leaves incomplete syntax on slide 1.' },
+        { id: 'a11', num: 11, title: 'Real-Time Red-Pen Edit', category: 'Visual Interrupt', tier: 'free', angle: 'Proof', template: 'Watch me cut 14 wasted words out of a {topic} hook live.', note: 'Screen record striking through filler words.' },
+        { id: 'a12', num: 12, title: 'Quiet Authority Whisper', category: 'Delivery', tier: 'free', angle: 'Contrarian', template: 'Lower your volume on {topic} when every other creator in the feed is yelling.', note: 'Vocal contrast stops scroll fatigue.' },
+        { id: 'a13', num: 13, title: 'Pro: Synthetic Viewer Objection', category: 'AI Workflow', tier: 'pro', angle: 'Contrarian', template: 'Yes, {topic} still works even if {viewer} only have 20 minutes a week.', note: 'Pre-empts the top objection right in line 1.' },
+        { id: 'a14', num: 14, title: 'Pro: Multi-Angle Matrix Test', category: 'Retention', tier: 'pro', angle: 'Proof', template: 'Run the same {topic} clip with 3 openers: fear of {pain}, curiosity, and blueprint.', note: 'Isolates hook performance from body quality.' },
+        { id: 'a15', num: 15, title: 'Pro: Sensory Verb Upgrade', category: 'Copycraft', tier: 'pro', angle: 'Curiosity', template: 'Swap "improve {topic}" for "strip the dead weight out of {topic}".', note: 'Concrete physical verbs stick faster.' },
+        { id: 'a16', num: 16, title: 'Pro: 0.4s Beat-Drop Cut', category: 'Editing', tier: 'pro', angle: 'Urgency', template: 'Hold silence for 0.4s right after naming {pain}, then drop the {topic} fix.', note: 'Micro-silence creates cognitive alertness.' },
+        { id: 'a17', num: 17, title: 'Pro: Progressive Disclosure Stack', category: 'Education', tier: 'pro', angle: 'Story', template: 'Layer 1 fixes {pain}; Layer 3 is how {viewer} permanently {payoff}.', note: 'Builds momentum across multi-part series.' },
+        { id: 'a18', num: 18, title: 'Pro: Artifact-First Frame 0', category: 'Visual Interrupt', tier: 'pro', angle: 'Proof', template: 'Show the completed {topic} scorecard on screen before speaking a word.', note: 'Visual proof buys 8 extra seconds of attention.' },
+        { id: 'a19', num: 19, title: 'Pro: Negative-Space Minimal Cover', category: 'Carousel', tier: 'pro', angle: 'Contrarian', template: 'One bold sentence on {topic} with 50% clean whitespace beats busy templates.', note: 'High legibility on small mobile screens.' },
+        { id: 'a20', num: 20, title: 'Pro: Cohort-Specific Mirror', category: 'Psychology', tier: 'pro', angle: 'Story', template: 'If you are a {viewer} quietly stuck on {pain}, read this twice.', note: 'Precision targeting drives high-intent saves.' },
+        { id: 'a21', num: 21, title: 'Pro: Reverse-Chronology Case Study', category: 'Story', tier: 'pro', angle: 'Story', template: 'Day 30: we fixed {pain}. Here is the exact {topic} change from Day 1.', note: 'Leads with outcome before chronological setup.' },
+        { id: 'a22', num: 22, title: 'Pro: Second-Screen Mute Proof', category: 'Retention', tier: 'pro', angle: 'Proof', template: 'Test your {topic} opener muted—if the on-screen text still hooks, publish it.', note: 'Captures silent office and transit scrollers.' },
+        { id: 'a23', num: 23, title: 'Biz: Retainer Sprint Hook Matrix', category: 'Agency Workflow', tier: 'business', angle: 'Proof', template: 'Generate 5 client-approved {topic} openers per angle before filming day.', note: 'Standardizes agency batch production.' },
+        { id: 'a24', num: 24, title: 'Biz: Funnel-Stage Hook Router', category: 'Agency Workflow', tier: 'business', angle: 'Urgency', template: 'Top-of-funnel hits {pain}; bottom-of-funnel proves how {viewer} {payoff}.', note: 'Maps hooks directly to buyer awareness.' },
+        { id: 'a25', num: 25, title: 'Biz: Competitor Gap Inversion', category: 'Strategy', tier: 'business', angle: 'Contrarian', template: 'Every competitor explains {topic} theory—open with the live 1-click teardown.', note: 'Differentiates crowded B2B niches.' },
+        { id: 'a26', num: 26, title: 'Biz: Paid-to-Organic Hook Sync', category: 'Performance', tier: 'business', angle: 'Proof', template: 'Promote only the {topic} hook that clears 35% 3-second hold organically.', note: 'Saves ad spend using organic winners.' },
+        { id: 'a27', num: 27, title: 'Biz: Executive 12-Word Brief', category: 'B2B', tier: 'business', angle: 'Urgency', template: 'One {topic} metric, one friction ({pain}), one clear next move.', note: 'Built for busy founder & VP feeds.' },
+        { id: 'a28', num: 28, title: 'Biz: Dynamic Benchmark Opener', category: 'Proof', tier: 'business', angle: 'Proof', template: 'Across 50 {viewer} accounts, fixing {topic} moved the needle fastest.', note: 'Aggregated proof builds instant authority.' },
+        { id: 'a29', num: 29, title: 'Biz: Modular Episode Franchise', category: 'Series', tier: 'business', angle: 'Story', template: 'Episode 12 of fixing {pain} in 60 seconds using {topic}.', note: 'Recurring series format compounds recall.' },
+        { id: 'a30', num: 30, title: 'Biz: DM Automation Keyword Seed', category: 'Conversion', tier: 'business', angle: 'Urgency', template: 'Comment "HOOKS" and I will send the exact {topic} swipe file.', note: 'Pairs seamlessly with ManyChat or manual DMs.' },
+        { id: 'a31', num: 31, title: 'Biz: Anti-Trend Evergreen Shield', category: 'Strategy', tier: 'business', angle: 'Contrarian', template: 'Anchor {topic} to timeless {pain} so the asset converts 12 months from now.', note: 'Protects production ROI from short-lived audio trends.' },
+        { id: 'a32', num: 32, title: 'Biz: Multi-Seat Brand Voice Lock', category: 'Agency Workflow', tier: 'business', angle: 'Proof', template: 'Keep client {topic} hooks sharp without slipping into generic hype.', note: 'Maintains consistent brand tone across editors.' },
+        { id: 'a33', num: 33, title: 'Biz: Quarterly Vault Retrospective', category: 'Analytics', tier: 'business', angle: 'Proof', template: 'Archive top 10% {topic} hooks every 90 days into a reusable JSON client pack.', note: 'Compounds winning hook intelligence over time.' }
+      ];
+
+      // =========================================================================
+      // 3. 33x EXTRAS & CREATOR GUARDRAILS (All 33 explicit items)
+      // =========================================================================
+      var EXTRAS_33 = [
+        { id: 'e01', num: 1, title: 'Dead-Air Frame 0 Trim', category: 'Editing', tier: 'free', angle: 'Urgency', template: 'Cut the inhale and "Hey guys" before word 1 of {topic}.', note: 'Recovers the critical first 1.0 second.' },
+        { id: 'e02', num: 2, title: 'Anti-Clickbait Payoff Check', category: 'Guardrail', tier: 'free', angle: 'Proof', template: 'Fulfill your {topic} promise inside the first 20 seconds—no bait-and-switch.', note: 'Protects repeat viewer trust.' },
+        { id: 'e03', num: 3, title: '6-Word On-Screen Cap', category: 'On-Screen Text', tier: 'free', angle: 'Curiosity', template: 'Keep visual overlay under 6 words so eyes read it before line 2.', note: 'Never paste the whole paragraph on screen.' },
+        { id: 'e04', num: 4, title: 'Read-Aloud Stumble Test', category: 'Copycraft', tier: 'free', angle: 'Story', template: 'Read your {topic} opener aloud twice; delete any word that slows your tongue.', note: 'Spoken rhythm beats written perfection.' },
+        { id: 'e05', num: 5, title: 'Desk Prop Pattern Interrupt', category: 'B-Roll', tier: 'free', angle: 'Contrarian', template: 'Slide a sticky note or close a notebook right on word 1.', note: 'Natural physical motion beats artificial zooms.' },
+        { id: 'e06', num: 6, title: 'Two-Tone Keyword Highlight', category: 'On-Screen Text', tier: 'free', angle: 'Proof', template: 'Highlight only the 2 payoff words in accent color; keep the rest clean.', note: 'Guides the eye in half a second.' },
+        { id: 'e07', num: 7, title: 'Natural Sound Texture', category: 'Audio', tier: 'free', angle: 'Story', template: 'Keep one crisp paper flip or keystroke sound before background music starts.', note: 'Grounds the opening frame.' },
+        { id: 'e08', num: 8, title: 'Caption First-Line Break', category: 'Caption', tier: 'free', angle: 'Curiosity', template: 'Leave a blank line after your 9-word {topic} hook in captions.', note: 'Makes "See more" expansion clean.' },
+        { id: 'e09', num: 9, title: 'Eye-Line Lens Lock', category: 'Delivery', tier: 'free', angle: 'Proof', template: 'Keep eyes locked on the camera lens through the final word of the hook.', note: 'Looking at notes early breaks authority.' },
+        { id: 'e10', num: 10, title: 'Zero-Logo Intro Rule', category: 'Guardrail', tier: 'free', angle: 'Contrarian', template: 'Never open a short or YouTube video with an animated logo sting.', note: 'Logos at 0:00 spike immediate abandonment.' },
+        { id: 'e11', num: 11, title: 'Downward Inflection Finish', category: 'Delivery', tier: 'free', angle: 'Proof', template: 'End declarative {topic} hooks on a grounded downward tone.', note: 'Sounds assured rather than hesitant.' },
+        { id: 'e12', num: 12, title: 'Single-Idea Discipline', category: 'Guardrail', tier: 'free', angle: 'Curiosity', template: 'Promise one clear win ({payoff})—cut the second subtopic for another post.', note: 'Clarity beats cramming.' },
+        { id: 'e13', num: 13, title: 'Pro: B-Roll Delay Bridge', category: 'B-Roll', tier: 'pro', angle: 'Story', template: 'Hold A-cam eye contact for the 3-second hook, then cut to B-roll at 0:04.', note: 'Builds human connection first.' },
+        { id: 'e14', num: 14, title: 'Pro: 150% Cursor Zoom Open', category: 'B-Roll', tier: 'pro', angle: 'Proof', template: 'Start zoomed 150% on the exact {topic} setting you are fixing.', note: 'Zero wasted orientation time.' },
+        { id: 'e15', num: 15, title: 'Pro: Binary Comment Seed', category: 'Engagement', tier: 'pro', angle: 'Curiosity', template: 'End captions with an A-or-B question so {viewer} reply in 2 seconds.', note: 'Low-friction prompts lift comment count.' },
+        { id: 'e16', num: 16, title: 'Pro: Sound-Off Clarity Gate', category: 'Guardrail', tier: 'pro', angle: 'Proof', template: 'Mute your export and verify a stranger still grasps {topic} in 3 seconds.', note: 'Essential for silent mobile feeds.' },
+        { id: 'e17', num: 17, title: 'Pro: Breath-Gap Compression', category: 'Editing', tier: 'pro', angle: 'Urgency', template: 'Trim silence gaps over 180ms inside the first 8 seconds only.', note: 'Keeps momentum snappy without sounding robotic.' },
+        { id: 'e18', num: 18, title: 'Pro: Batch 3 Hooks Per Script', category: 'Workflow', tier: 'pro', angle: 'Proof', template: 'Record 3 alternate {topic} openers back-to-back while lighting is set.', note: 'Cheap insurance for A/B testing.' },
+        { id: 'e19', num: 19, title: 'Pro: Pinned Comment Bridge', category: 'Engagement', tier: 'pro', angle: 'Urgency', template: 'Pin a 3-bullet recap in comments linking to your {topic} checklist.', note: 'Captures readers who check comments early.' },
+        { id: 'e20', num: 20, title: 'Pro: Color-Coded Series Covers', category: 'Branding', tier: 'pro', angle: 'Story', template: 'Keep one consistent cover palette for your {topic} series.', note: 'Creates an instantly scannable profile grid.' },
+        { id: 'e21', num: 21, title: 'Pro: Proof-Before-Pitch Ratio', category: 'Guardrail', tier: 'pro', angle: 'Proof', template: 'Deliver 80% standalone {topic} value before mentioning your offer.', note: 'Builds goodwill that converts naturally.' },
+        { id: 'e22', num: 22, title: 'Pro: Uncluttered Shoulder Frame', category: 'B-Roll', tier: 'pro', angle: 'Story', template: 'Clear bright clutter behind your head so text overlays stay crisp.', note: 'Clean contrast boosts read speed.' },
+        { id: 'e23', num: 23, title: 'Biz: Client Claim Compliance Check', category: 'Guardrail', tier: 'business', angle: 'Proof', template: 'Verify every numeric {payoff} claim has a real screenshot or context.', note: 'Protects brand reputation and ad compliance.' },
+        { id: 'e24', num: 24, title: 'Biz: Safe-Zone Overlay Margin', category: 'On-Screen Text', tier: 'business', angle: 'Proof', template: 'Keep text inside center 70% safe zone away from Reels/TikTok UI buttons.', note: 'Prevents captions from overlapping interface icons.' },
+        { id: 'e25', num: 25, title: 'Biz: Multi-Language Hook Check', category: 'Localization', tier: 'business', angle: 'Curiosity', template: 'Avoid idioms that break when translated for global {viewer}.', note: 'Expands international organic reach.' },
+        { id: 'e26', num: 26, title: 'Biz: Sponsor-Safe Hook Integration', category: 'Monetization', tier: 'business', angle: 'Story', template: 'Tie the sponsor mention to {pain} after the first 25 seconds.', note: 'Preserves early retention on sponsored uploads.' },
+        { id: 'e27', num: 27, title: 'Biz: Weekly Friday Hook Audit', category: 'Workflow', tier: 'business', angle: 'Proof', template: 'Tag your top 3 saved {topic} hooks every Friday inside Saved Vault.', note: 'Turns intuition into repeatable data.' },
+        { id: 'e28', num: 28, title: 'Biz: Creator Hand-Off Cue Sheet', category: 'Agency Workflow', tier: 'business', angle: 'Urgency', template: 'Export Spoken VO + Visual Cue + B-roll in one JSON/text pack for editors.', note: 'Cuts revision rounds in half.' },
+        { id: 'e29', num: 29, title: 'Biz: CTA Friction Audit', category: 'Conversion', tier: 'business', angle: 'Urgency', template: 'Use one single action per post—never ask to like, comment, save, and click.', note: 'Single CTA lifts completion rate.' },
+        { id: 'e30', num: 30, title: 'Biz: Carousel Slide-Count Balance', category: 'Carousel', tier: 'business', angle: 'Curiosity', template: 'Keep educational carousels between 6 and 9 punchy slides.', note: 'Sweet spot between depth and swipe fatigue.' },
+        { id: 'e31', num: 31, title: 'Biz: Thumbnail Contrast Squint Test', category: 'YouTube', tier: 'business', angle: 'Proof', template: 'Shrink cover text to 180px wide—if it blurs, cut 2 words.', note: 'Simulates real mobile browse feed size.' },
+        { id: 'e32', num: 32, title: 'Biz: Hook-to-Landing Headline Sync', category: 'Conversion', tier: 'business', angle: 'Proof', template: 'Mirror your {topic} hook phrasing directly on your landing page H1.', note: 'Message match prevents bounce after click.' },
+        { id: 'e33', num: 33, title: 'Biz: JSON Vault Backup Cadence', category: 'Workflow', tier: 'business', angle: 'Urgency', template: 'Export a dated JSON preset after every campaign sprint.', note: 'Keeps client hook libraries portable and safe.' }
+      ];
+
+      // =========================================================================
+      // 4. 33x CUSTOM FEATURES (All 33 explicit modular/editable items)
+      // =========================================================================
+      var DEFAULT_CUSTOM_33 = [
+        { id: 'u01', num: 1, title: 'PH / Taglish Relatable Opener', category: 'PH / Global', tier: 'free', angle: 'Story', template: 'Aminin—if you are a {viewer}, {pain} hits harder than expected. Here is {topic}.', note: 'Warm conversational Taglish opener for PH creator feeds.' },
+        { id: 'u02', num: 2, title: 'Global Clean English Opener', category: 'PH / Global', tier: 'free', angle: 'Proof', template: 'Built for {viewer}: use {topic} to {payoff} in minutes.', note: 'Neutral international English phrasing.' },
+        { id: 'u03', num: 3, title: 'Founder Build-in-Public Log', category: 'Series', tier: 'free', angle: 'Story', template: 'Day 14 building {topic}—here is how we finally fixed {pain}.', note: 'Authentic founder journal opener.' },
+        { id: 'u04', num: 4, title: 'Niche-Swap Modular Block', category: 'Modular', tier: 'free', angle: 'Curiosity', template: '[ROLE: {viewer}] + [FRICTION: {pain}] -> [FIX: {topic}].', note: 'Fast fill-in-the-blank modular formula.' },
+        { id: 'u05', num: 5, title: 'Soft-Tone Educator Intro', category: 'Tone Modifier', tier: 'free', angle: 'Story', template: 'Take 30 seconds to try this gentle {topic} reset if {pain}.', note: 'Ideal for wellness, study, and calm productivity niches.' },
+        { id: 'u06', num: 6, title: 'Sharp Direct-Response Opener', category: 'Tone Modifier', tier: 'free', angle: 'Urgency', template: 'Stop ignoring {pain}. Run this {topic} check right now.', note: 'High-clarity direct-response cadence.' },
+        { id: 'u07', num: 7, title: 'Creator Budget Constraint', category: 'Modular', tier: 'free', angle: 'Proof', template: 'Zero-budget {topic} setup for {viewer} who want to {payoff}.', note: 'Resonates with solo & early-stage creators.' },
+        { id: 'u08', num: 8, title: 'Weekend Sprint Series', category: 'Series', tier: 'free', angle: 'Urgency', template: 'One weekend {topic} project that lets {viewer} {payoff}.', note: 'Actionable Saturday/Sunday creator challenge.' },
+        { id: 'u09', num: 9, title: 'Pinoy Freelancer Proof', category: 'PH / Global', tier: 'free', angle: 'Proof', template: 'How PH {viewer} use {topic} to {payoff} for overseas clients.', note: 'Tailored for remote freelancers & VAs.' },
+        { id: 'u10', num: 10, title: '3-Line Thread Starter', category: 'Modular', tier: 'free', angle: 'Curiosity', template: 'I studied {topic} for 10 hours so {viewer} can {payoff} in 2 minutes.', note: 'Classic high-bookmark X / Threads opener.' },
+        { id: 'u11', num: 11, title: 'Mini-Case Study Snapshot', category: 'Modular', tier: 'free', angle: 'Proof', template: 'Small change to {topic}, big drop in {pain}—here are the numbers.', note: 'Pair with a clean metrics screenshot.' },
+        { id: 'u12', num: 12, title: 'Question-First Carousel Cover', category: 'Modular', tier: 'free', angle: 'Curiosity', template: 'Still dealing with {pain}? Try this {topic} fix on slide 2.', note: 'Clean cover headline for 1080x1350 slides.' },
+        { id: 'u13', num: 13, title: 'Pro: Contrarian Myth Breaker', category: 'Tone Modifier', tier: 'pro', angle: 'Contrarian', template: 'Unpopular opinion for {viewer}: skipping {topic} advice is why {pain}.', note: 'Polite contrarian angle for expert positioning.' },
+        { id: 'u14', num: 14, title: 'Pro: Tool-Stack Consolidation', category: 'Modular', tier: 'pro', angle: 'Proof', template: 'Replaced 4 cluttered apps with one {topic} sheet to {payoff}.', note: 'Great for SaaS, Notion, and workflow creators.' },
+        { id: 'u15', num: 15, title: 'Pro: 60-Second Skill Drill', category: 'Series', tier: 'pro', angle: 'Story', template: 'Practice this 1-minute {topic} drill before your next shoot.', note: 'Actionable habit-building series.' },
+        { id: 'u16', num: 16, title: 'Pro: Skeptic-Proof Lead', category: 'Tone Modifier', tier: 'pro', angle: 'Proof', template: 'I doubted {topic} could fix {pain}—until we tested it side by side.', note: 'Disarms cynical audiences.' },
+        { id: 'u17', num: 17, title: 'Pro: Silent Study / Desk Reel', category: 'Series', tier: 'pro', angle: 'Story', template: 'No voiceover needed: watch this {topic} checklist help {viewer} {payoff}.', note: 'Pairs with cozy desk lo-fi & crisp text.' },
+        { id: 'u18', num: 18, title: 'Pro: Taglish Client Win', category: 'PH / Global', tier: 'pro', angle: 'Proof', template: 'Simple lang: ganito namin ginamit ang {topic} para mawala ang {pain}.', note: 'Authentic PH agency/freelancer storytelling.' },
+        { id: 'u19', num: 19, title: 'Pro: Objection Flip Script', category: 'Modular', tier: 'pro', angle: 'Contrarian', template: 'Think {topic} takes too long? Watch how {viewer} {payoff} in 5 minutes.', note: 'Directly handles time objection.' },
+        { id: 'u20', num: 20, title: 'Pro: Comment-Request Fulfillment', category: 'Series', tier: 'pro', angle: 'Curiosity', template: 'You asked how to solve {pain}—here is my exact {topic} workflow.', note: 'Reply-to-comment video hook.' },
+        { id: 'u21', num: 21, title: 'Pro: 5-Slide Mini-Playbook', category: 'Modular', tier: 'pro', angle: 'Proof', template: 'Save this 5-slide {topic} playbook built for {viewer}.', note: 'Structured educational carousel opener.' },
+        { id: 'u22', num: 22, title: 'Pro: Mid-Week Reset Hook', category: 'Series', tier: 'pro', angle: 'Urgency', template: 'Behind on content this week? Use this {topic} shortcut to {payoff}.', note: 'Timed for Wednesday creator slump.' },
+        { id: 'u23', num: 23, title: 'Biz: Agency Pitch Teardown', category: 'Agency', tier: 'business', angle: 'Proof', template: 'Before pitching your next client, audit their {topic} for {pain}.', note: 'Turns cold outreach into warm value.' },
+        { id: 'u24', num: 24, title: 'Biz: White-Label SOP Template', category: 'Agency', tier: 'business', angle: 'Proof', template: 'Use this repeatable {topic} brief across every creator on your roster.', note: 'Scales consistent hook output.' },
+        { id: 'u25', num: 25, title: 'Biz: SaaS Onboarding Micro-Video', category: 'B2B', tier: 'business', angle: 'Urgency', template: 'New users stuck on {pain}? Watch this 30-second {topic} walkthrough.', note: 'Reduces early product churn.' },
+        { id: 'u26', num: 26, title: 'Biz: Founder-Led LinkedIn Opener', category: 'B2B', tier: 'business', angle: 'Story', template: 'One lesson from fixing {pain} for 15 {viewer} teams this quarter.', note: 'Credible B2B narrative opener.' },
+        { id: 'u27', num: 27, title: 'Biz: High-Ticket Discovery Seed', category: 'Agency', tier: 'business', angle: 'Urgency', template: 'If {pain} is costing you leads, start with this {topic} audit.', note: 'Qualifies inbound leads cleanly.' },
+        { id: 'u28', num: 28, title: 'Biz: Webinar / Workshop Opener', category: 'B2B', tier: 'business', angle: 'Curiosity', template: 'In the next 3 minutes, see how {viewer} use {topic} to {payoff}.', note: 'Sets crisp expectation at event start.' },
+        { id: 'u29', num: 29, title: 'Biz: E-Commerce Product Hook', category: 'Commerce', tier: 'business', angle: 'Proof', template: 'Tired of {pain}? Watch how {topic} solves it in one pass.', note: 'Fast physical-product demo opener.' },
+        { id: 'u30', num: 30, title: 'Biz: Newsletter Lead Magnet Hook', category: 'Conversion', tier: 'business', angle: 'Urgency', template: 'Grab our free {topic} swipe file so {viewer} never face {pain}.', note: 'Boosts subscriber opt-in rate.' },
+        { id: 'u31', num: 31, title: 'Biz: Retainer Renewal Proof', category: 'Agency', tier: 'business', angle: 'Proof', template: 'How 90 days of structured {topic} hooks helped {viewer} {payoff}.', note: 'Great for QBR decks and case studies.' },
+        { id: 'u32', num: 32, title: 'Biz: Podcast Clip Cold Open', category: 'Media', tier: 'business', angle: 'Contrarian', template: 'Most guests dodge {pain}—here is our honest take on {topic}.', note: 'Selects highest-tension 30s clip.' },
+        { id: 'u33', num: 33, title: 'Biz: Custom Campaign Finale', category: 'Agency', tier: 'business', angle: 'Story', template: 'Everything we learned testing 33 {topic} hooks so you can {payoff}.', note: 'Wrap-up synthesis post for launch end.' }
+      ];
+
+      // =========================================================================
+      // 5. 33x DESK PETS & COMPANION PROMPTS (MOCHI & SESAME — All 33 items)
+      // =========================================================================
+      var PETS_33 = [
+        { id: 'p01', num: 1, title: 'Mochi: 3-Second Breath Check', category: 'Pacing', mood: 'Focused', pet: 'Mochi', template: 'Mochi tapped your script: cut 3 filler words so your opener lands under 3.0 seconds.', note: 'Click Tighten & Refresh Hook to trim fluff.' },
+        { id: 'p02', num: 2, title: 'Sesame: Blank-Page Unblocker', category: 'Unblocker', mood: 'Playful', pet: 'Sesame', template: 'Sesame nudged a sticky note over: write the ugliest 1-line draft first, then polish.', note: 'Perfectionism stalls more videos than bad lighting.' },
+        { id: 'p03', num: 3, title: 'Mochi: Streak Celebration (Day 1)', category: 'Streak', mood: 'Cheering', pet: 'Mochi', template: 'Mochi is doing a happy tail wag—your first hook pack is ready to record!', note: 'Save it to your Vault before closing.' },
+        { id: 'p04', num: 4, title: 'Sesame: Contrarian Flip Dare', category: 'Creative Nudge', mood: 'Curious', pet: 'Sesame', template: 'Sesame tilted her head: what if you argued the exact opposite of your first draft?', note: 'Try switching angle to Contrarian.' },
+        { id: 'p05', num: 5, title: 'Mochi: Speak-Out-Loud Reminder', category: 'Pacing', mood: 'Focused', pet: 'Mochi', template: 'Mochi says read your hook out loud once—if you run out of breath, shorten it.', note: 'Aim for 9–13 words.' },
+        { id: 'p06', num: 6, title: 'Sesame: Visual Prop Idea', category: 'Creative Nudge', mood: 'Playful', pet: 'Sesame', template: 'Sesame brought a coffee mug: hold a real desk object in frame 1 to break the scroll.', note: 'Physical props beat static talking heads.' },
+        { id: 'p07', num: 7, title: 'Mochi: Hydration & Posture Pause', category: 'Wellness', mood: 'Calm', pet: 'Mochi', template: 'Mochi curled up by your keyboard: take a sip of water before your next 3 takes.', note: 'Relaxed shoulders sound better on mic.' },
+        { id: 'p08', num: 8, title: 'Sesame: Number Specificity Check', category: 'Pacing', mood: 'Focused', pet: 'Sesame', template: 'Sesame spotted a vague word—swap "fast" for "in 4 minutes" or "3 steps".', note: 'Specific numbers earn higher trust.' },
+        { id: 'p09', num: 9, title: 'Mochi: Vault Milestone (5 Saved)', category: 'Streak', mood: 'Cheering', pet: 'Mochi', template: 'Mochi stacked 5 treats: you have a full week of openers banked in your Vault!', note: 'Batch filming is 2x easier now.' },
+        { id: 'p10', num: 10, title: 'Sesame: Audience Spotlight', category: 'Creative Nudge', mood: 'Curious', pet: 'Sesame', template: 'Sesame asks: would your target viewer recognize themselves in the first 4 words?', note: 'Sharpen Target Viewer field for higher click-through.' },
+        { id: 'p11', num: 11, title: 'Mochi: Mute-Test Gatekeeper', category: 'Pacing', mood: 'Focused', pet: 'Mochi', template: 'Mochi put on tiny headphones (unplugged): does your Visual Text explain the hook on mute?', note: 'Keep on-screen text under 6 words.' },
+        { id: 'p12', num: 12, title: 'Sesame: A/B Twin Maker', category: 'Creative Nudge', mood: 'Playful', pet: 'Sesame', template: 'Sesame says film two 4-second intros for the same clip—let the feed pick the winner.', note: 'Check the A/B Test Pack tab.' },
+        { id: 'p13', num: 13, title: 'Mochi: Zero-Greeting Rule', category: 'Pacing', mood: 'Focused', pet: 'Mochi', template: 'Mochi hid your "Hey guys, welcome back" card—start directly with the tension.', note: 'Save greetings for second 20.' },
+        { id: 'p14', num: 14, title: 'Sesame: Cozy Lo-Fi Sprint', category: 'Wellness', mood: 'Calm', pet: 'Sesame', template: 'Sesame is napping softly—set a 15-minute timer and draft 5 hooks with zero distractions.', note: 'Short sprints beat marathon editing.' },
+        { id: 'p15', num: 15, title: 'Mochi: Curiosity Loop Checker', category: 'Creative Nudge', mood: 'Curious', pet: 'Mochi', template: 'Mochi pawed at the screen: did you give away the answer in line 1? Leave a gap!', note: 'Tease the shift; deliver the step in second 5.' },
+        { id: 'p16', num: 16, title: 'Sesame: Comment Seed Reminder', category: 'Unblocker', mood: 'Playful', pet: 'Sesame', template: 'Sesame suggests adding a quick A-or-B question in your pinned comment.', note: 'Open the Reply & Pin Triggers tab.' },
+        { id: 'p17', num: 17, title: 'Mochi: Morning Batch Energy', category: 'Streak', mood: 'Cheering', pet: 'Mochi', template: 'Mochi is wide awake! Knock out 3 short-form hooks before checking notifications.', note: 'Create before consuming.' },
+        { id: 'p18', num: 18, title: 'Sesame: Gentle Anti-Burnout Note', category: 'Wellness', mood: 'Calm', pet: 'Sesame', template: 'Sesame purrs quietly: 3 thoughtful posts a week outperform 7 rushed ones.', note: 'Quality hooks compound longer.' },
+        { id: 'p19', num: 19, title: 'Mochi: Thumbnail Sync Sniff', category: 'Pacing', mood: 'Curious', pet: 'Mochi', template: 'Mochi checked your YouTube mode: make sure your first spoken noun matches your title.', note: 'Prevents early viewer confusion.' },
+        { id: 'p20', num: 20, title: 'Sesame: JSON Backup Nudge', category: 'Streak', mood: 'Focused', pet: 'Sesame', template: 'Sesame tucked your notes safely away—remember to export a JSON preset after big sessions.', note: 'Portable backups protect your best hooks.' },
+        { id: 'p21', num: 21, title: 'Mochi: Story Hook Spark', category: 'Unblocker', mood: 'Curious', pet: 'Mochi', template: 'Stuck? Mochi says start with "Yesterday I noticed..." and name one tiny real moment.', note: 'Micro-stories feel human immediately.' },
+        { id: 'p22', num: 22, title: 'Sesame: Carousel Swipe Nudge', category: 'Creative Nudge', mood: 'Playful', pet: 'Sesame', template: 'Sesame swiped the screen: leave slide 1 crisp so slide 2 delivers the "aha" reveal.', note: 'Less text on cover = higher swipe rate.' },
+        { id: 'p23', num: 23, title: 'Mochi: Payoff Clarity Test', category: 'Pacing', mood: 'Focused', pet: 'Mochi', template: 'Mochi asks: can a 10-year-old understand what your viewer gets by watching?', note: 'Simple language converts widest.' },
+        { id: 'p24', num: 24, title: 'Sesame: Offer Value First', category: 'Creative Nudge', mood: 'Calm', pet: 'Sesame', template: 'Sesame says give one genuinely useful checklist step before dropping your DM keyword.', note: 'Earn the reply first.' },
+        { id: 'p25', num: 25, title: 'Mochi: Evening Wrap-Up', category: 'Wellness', mood: 'Calm', pet: 'Mochi', template: 'Mochi is stretching out: pick tomorrow’s #1 hook now so filming starts effortless.', note: 'Pre-decided openers eliminate morning friction.' },
+        { id: 'p26', num: 26, title: 'Sesame: Pattern Interrupt Spin', category: 'Unblocker', mood: 'Playful', pet: 'Sesame', template: 'Sesame did a little hop—try filming your first 3 seconds from a side angle or overhead.', note: 'Fresh framing resets viewer eyes.' },
+        { id: 'p27', num: 27, title: 'Mochi: 10-Hook Vault Celebration', category: 'Streak', mood: 'Cheering', pet: 'Mochi', template: 'Mochi brought a gold star: 10+ hooks saved means zero blank-screen panic this month.', note: 'Keep stacking winners.' },
+        { id: 'p28', num: 28, title: 'Sesame: Tone Alignment Check', category: 'Pacing', mood: 'Focused', pet: 'Sesame', template: 'Sesame noticed: match your facial expression to your hook angle (calm for proof, sharp for urgency).', note: 'Visual tone must match copy tone.' },
+        { id: 'p29', num: 29, title: 'Mochi: Cut the Second Topic', category: 'Pacing', mood: 'Focused', pet: 'Mochi', template: 'Mochi sat on the extra bullet point: save your second idea for tomorrow’s reel.', note: 'One hook, one promise.' },
+        { id: 'p30', num: 30, title: 'Sesame: Taglish Warmth Check', category: 'Creative Nudge', mood: 'Playful', pet: 'Sesame', template: 'Sesame says write the way you actually talk to a friend over coffee.', note: 'Conversational phrasing wins comments.' },
+        { id: 'p31', num: 31, title: 'Mochi: DM Outreach Courage', category: 'Unblocker', mood: 'Cheering', pet: 'Mochi', template: 'Mochi nudges your mouse: send one helpful DM opener from the Caption tab today.', note: 'Warm value opens real conversations.' },
+        { id: 'p32', num: 32, title: 'Sesame: Proof Screenshot Hunt', category: 'Creative Nudge', mood: 'Curious', pet: 'Sesame', template: 'Sesame asks: do you have one real before/after screenshot to flash at second 2?', note: 'Receipts elevate retention.' },
+        { id: 'p33', num: 33, title: 'Mochi & Sesame: Studio Ready!', category: 'Streak', mood: 'Cheering', pet: 'Mochi & Sesame', template: 'Both desk companions are cheering—lights on, hook locked, hit record whenever you are ready!', note: 'Consistency beats overthinking.' }
+      ];
+
+      // =========================================================================
+      // APP STATE
+      // =========================================================================
+      var defaultMode = STARTER_MODES[0];
+
+      var state = {
+        view: 'builder',
+        theme: 'studio-light',
+        unlockedTier: 'free', // 'free' | 'pro' | 'business'
+        mode: defaultMode.id,
+        builder: Object.assign({}, defaultMode.defaults),
+        outputTab: 'variations',
+        libTab: 'core',
+        libSearch: '',
+        libCategory: 'All',
+        showPets: true,
+        petMood: 'All',
+        petIndex: 0,
+        savedHooks: [],
+        customItems: DEFAULT_CUSTOM_33.slice()
+      };
+
+      function loadPersistedState() {
+        try {
+          var tier = localStorage.getItem(STORAGE_UNLOCK_KEY);
+          if (tier === 'pro' || tier === 'business') {
+            state.unlockedTier = tier;
+          }
+          var raw = localStorage.getItem(STORAGE_STATE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (parsed.theme) state.theme = parsed.theme;
+              if (parsed.mode) state.mode = parsed.mode;
+              if (parsed.builder) state.builder = Object.assign({}, state.builder, parsed.builder);
+              if (typeof parsed.showPets === 'boolean') state.showPets = parsed.showPets;
+              if (parsed.petMood) state.petMood = parsed.petMood;
+              if (typeof parsed.petIndex === 'number') state.petIndex = parsed.petIndex;
+              if (Array.isArray(parsed.savedHooks)) state.savedHooks = parsed.savedHooks;
+              if (Array.isArray(parsed.customItems) && parsed.customItems.length === 33) {
+                state.customItems = parsed.customItems;
+              }
+            }
+          }
+        } catch (e) {
+          // Ignore storage read issues
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify({
+            theme: state.theme,
+            mode: state.mode,
+            builder: state.builder,
+            showPets: state.showPets,
+            petMood: state.petMood,
+            petIndex: state.petIndex,
+            savedHooks: state.savedHooks,
+            customItems: state.customItems
+          }));
+        } catch (e) {
+          // Ignore storage write issues
+        }
+      }
+
+      function hasAccess(requiredTier) {
+        if (!requiredTier || requiredTier === 'free') return true;
+        if (requiredTier === 'pro') return state.unlockedTier === 'pro' || state.unlockedTier === 'business';
+        if (requiredTier === 'business') return state.unlockedTier === 'business';
+        return false;
+      }
+
+      // =========================================================================
+      // HOOK GENERATION & RETENTION SCORING ENGINE
+      // =========================================================================
+      function clean(val, fallback) {
+        var s = (val || '').trim();
+        return s.length ? s : fallback;
+      }
+
+      function wordCount(text) {
+        var parts = (text || '').trim().split(/\s+/).filter(Boolean);
+        return parts.length;
+      }
+
+      function fillTemplate(tpl) {
+        var b = state.builder;
+        return tpl
+          .replace(/\{topic\}/gi, clean(b.topic, 'your topic'))
+          .replace(/\{viewer\}/gi, clean(b.viewer, 'creators'))
+          .replace(/\{pain\}/gi, clean(b.pain, 'early viewer drop-off'))
+          .replace(/\{payoff\}/gi, clean(b.payoff, 'boost 3-second retention'));
+      }
+
+      function generateVariations() {
+        var b = state.builder;
+        var topic = clean(b.topic, 'your core topic');
+        var viewer = clean(b.viewer, 'creators');
+        var pain = clean(b.pain, 'viewers scroll away too early');
+        var payoff = clean(b.payoff, 'double retention');
+
+        var map = {
+          Curiosity: [
+            { angle: 'Curiosity Gap', text: 'Most ' + viewer + ' miss why ' + pain + '—here is the quiet ' + topic + ' shift.', note: 'Deliver calmly; pause 0.3s at the dash.' },
+            { angle: 'Open Loop', text: 'Why do two ' + topic + ' posts look identical—yet only one helps ' + viewer + ' ' + payoff + '?', note: 'Show side-by-side visuals immediately.' },
+            { angle: 'Hidden Lever', text: 'Nobody mentions what happens in second two of ' + topic + ' when ' + pain + '.', note: 'Start mid-thought with zero greeting.' },
+            { angle: 'Diagnostic Check', text: 'If ' + pain + ', check this single line in your ' + topic + ' before publishing.', note: 'Point directly to the edit on screen.' },
+            { angle: 'Behind-the-Scenes', text: 'Here is the exact ' + topic + ' tweak we stopped skipping so ' + viewer + ' ' + payoff + '.', note: 'Zoom onto your real template.' },
+            { angle: 'Question Hook', text: 'Ever notice why ' + viewer + ' pause on ' + topic + ' only when the stake is crystal clear?', note: 'Hold steady eye contact.' }
+          ],
+          Contrarian: [
+            { angle: 'Anti-Advice Flip', text: 'Stop trying to fix ' + pain + ' with more volume—use ' + topic + ' to ' + payoff + '.', note: 'Pair with a desk reset or card flip.' },
+            { angle: 'Quiet Truth', text: 'Unpopular note for ' + viewer + ': ' + topic + ' works better when you cut half the setup.', note: 'Speak softly for scroll contrast.' },
+            { angle: 'Myth Reversal', text: 'Everyone complicates ' + topic + '. Removing one step helps ' + viewer + ' ' + payoff + '.', note: 'Cross out the old rule visually.' },
+            { angle: 'Reverse Sequence', text: 'Write the payoff of ' + topic + ' before line one if ' + pain + '.', note: 'Great for educational reels & threads.' },
+            { angle: 'Cut the Intro', text: 'You do not need a 15-second intro for ' + topic + '—you need this 6-word bridge.', note: 'Show trimming dead air live.' },
+            { angle: 'Constraint Truth', text: 'More gear will not solve ' + pain + '. Cleaner ' + topic + ' framing will.', note: 'Short, confident downward finish.' }
+          ],
+          Story: [
+            { angle: 'Micro-Confession', text: 'I wasted weeks dealing with ' + pain + ' until one ' + topic + ' adjustment helped me ' + payoff + '.', note: 'Keep setup brief; pivot fast.' },
+            { angle: 'Client Moment', text: 'Yesterday a ' + viewer + ' showed me why ' + pain + '—fixing ' + topic + ' changed everything.', note: 'Ground in a real moment.' },
+            { angle: 'Before / After Story', text: 'Last month ' + pain + '. Today this ' + topic + ' routine helps ' + viewer + ' ' + payoff + '.', note: 'Flash before/after frame.' },
+            { angle: 'Lesson Learned', text: 'The moment I stopped over-explaining ' + topic + ', ' + viewer + ' finally stayed to ' + payoff + '.', note: 'Authentic conversational cadence.' },
+            { angle: 'Audit Discovery', text: 'After rewriting 20 ' + topic + ' drafts, one pattern behind ' + pain + ' stood out.', note: 'Show real markup notes.' },
+            { angle: 'Series Opener', text: 'Part 1 of fixing ' + pain + ' for ' + viewer + ' using simple ' + topic + ' templates.', note: 'Builds recurring series recall.' }
+          ],
+          Proof: [
+            { angle: 'Constraint Proof', text: 'How ' + viewer + ' can ' + payoff + ' with ' + topic + '—no complicated editing required.', note: 'Show finished artifact in frame 1.' },
+            { angle: 'Before / After Swap', text: 'Old ' + topic + ' vs. clean ' + topic + ': watch how fast you eliminate ' + pain + '.', note: 'Split-screen visual comparison.' },
+            { angle: '3-Step Blueprint', text: 'Copy this 3-part ' + topic + ' checklist built for ' + viewer + ' to ' + payoff + '.', note: 'Number steps cleanly on screen.' },
+            { angle: 'Two-Word Upgrade', text: 'Swapping two vague words in ' + topic + ' stops ' + pain + ' almost immediately.', note: 'Highlight swapped words in accent color.' },
+            { angle: 'One-Page System', text: 'Put your whole ' + topic + ' plan on one page so ' + viewer + ' ' + payoff + '.', note: 'Hold up real printed sheet or clean card.' },
+            { angle: 'Live Teardown', text: 'Let us rebuild a ' + topic + ' opener live so you never hit ' + pain + ' again.', note: 'Start with cursor already moving.' }
+          ],
+          Urgency: [
+            { angle: 'Pre-Publish Gate', text: 'Before your next ' + topic + ' goes live, fix the hidden leak causing ' + pain + '.', note: 'Immediate actionable urgency.' },
+            { angle: '3-Second Warning', text: 'If ' + pain + ', change your first 6 words of ' + topic + ' today.', note: 'Brisk, direct pacing.' },
+            { angle: 'Direct ICP Callout', text: 'Built for ' + viewer + ' ready to stop ' + pain + ' and ' + payoff + ' this week.', note: 'Lock relevance in word 1–4.' },
+            { angle: 'Time-Boxed Drill', text: 'Give me 60 seconds to show ' + viewer + ' how ' + topic + ' helps you ' + payoff + '.', note: 'Respects viewer time upfront.' },
+            { angle: 'Save-Now Utility', text: 'Bookmark this ' + topic + ' blueprint before your next campaign launch.', note: 'Strong utility trigger for saves.' },
+            { angle: 'Action Bridge', text: 'Ready to fix ' + pain + '? Start with step one of this ' + topic + ' check.', note: 'Seamless lead-in to offer CTA.' }
+          ]
+        };
+
+        // Note: fix minor syntax check on Proof line 2 above safely:
+        map.Proof[1].text = 'Old ' + topic + ' vs. clean ' + topic + ': watch how fast you eliminate ' + pain + '.';
+
+        var primaryList = map[b.angle] || map.Curiosity;
+        // Ensure we include a mix anchored to active angle + 1 cross-angle contrast
+        return primaryList.map(function (item, idx) {
+          var wc = wordCount(item.text);
+          var sec = (wc / 2.6).toFixed(1);
+          return {
+            id: 'h-' + (idx + 1),
+            angle: item.angle,
+            text: item.text,
+            note: item.note,
+            words: wc,
+            seconds: sec
+          };
+        });
+      }
+
+      function computeMeter(leadHook) {
+        var b = state.builder;
+        var clarity = 55;
+        if (clean(b.topic, '').length >= 6) clarity += 15;
+        if (clean(b.viewer, '').length >= 5) clarity += 15;
+        if (clean(b.payoff, '').length >= 6) clarity += 15;
+        clarity = Math.min(98, clarity);
+
+        var curiosity = 52;
+        if (clean(b.pain, '').length >= 6) curiosity += 18;
+        if (/\?|—|:/.test(leadHook.text)) curiosity += 14;
+        if (b.angle === 'Curiosity' || b.angle === 'Contrarian') curiosity += 10;
+        else curiosity += 6;
+        curiosity = Math.min(98, curiosity);
+
+        var wc = leadHook.words;
+        var brevity = 96;
+        if (wc > 18) brevity = 62;
+        else if (wc > 14) brevity = 78;
+        else if (wc > 11) brevity = 88;
+        if (wc < 5) brevity = 70;
+
+        var overall = Math.round((clarity + curiosity + brevity) / 3);
+        return { clarity: clarity, curiosity: curiosity, brevity: brevity, overall: overall };
+      }
+
+      // =========================================================================
+      // RENDERING FUNCTIONS
+      // =========================================================================
+      function applyTheme(themeId) {
+        document.documentElement.setAttribute('data-theme', themeId);
+      }
+
+      function renderThemeSelect() {
+        var sel = document.getElementById('themeSelect');
+        sel.innerHTML = '';
+        THEMES.forEach(function (t) {
+          var opt = document.createElement('option');
+          opt.value = t.id;
+          var locked = !hasAccess(t.tier);
+          opt.textContent = (locked ? '[Locked] ' : '') + t.label;
+          if (t.id === state.theme) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+
+      function renderTierBadge() {
+        var btn = document.getElementById('tierActionBtn');
+        var modalTier = document.getElementById('modalCurrentTier');
+        if (state.unlockedTier === 'business') {
+          btn.textContent = 'Business Tier Active';
+          modalTier.textContent = 'Business ($59)';
+        } else if (state.unlockedTier === 'pro') {
+          btn.textContent = 'Starter Pro Active';
+          modalTier.textContent = 'Starter Pro ($19)';
+        } else {
+          btn.textContent = 'Free Tier · Unlock';
+          modalTier.textContent = 'Free';
+        }
+      }
+
+      function renderModeStrip() {
+        var strip = document.getElementById('modeStrip');
+        strip.innerHTML = '';
+        STARTER_MODES.forEach(function (m) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mode-tab' + (m.id === state.mode ? ' active' : '');
+          btn.textContent = m.label;
+          btn.addEventListener('click', function () {
+            state.mode = m.id;
+            state.builder = Object.assign({}, m.defaults);
+            syncBuilderInputs();
+            saveState();
+            renderAll();
+          });
+          strip.appendChild(btn);
+        });
+
+        var modeObj = STARTER_MODES.find(function (m) { return m.id === state.mode; }) || STARTER_MODES[0];
+        document.getElementById('activeModeTitle').textContent = modeObj.title;
+        document.getElementById('activeModeSubtitle').textContent = modeObj.subtitle;
+      }
+
+      function renderProPresetsStrip() {
+        var strip = document.getElementById('proPresetsStrip');
+        strip.innerHTML = '';
+        PRO_PRESETS.forEach(function (p) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          var locked = !hasAccess(p.tier);
+          btn.className = locked ? 'btn-secondary' : 'btn-soft';
+          btn.textContent = (locked ? 'Locked · ' : '') + p.label;
+          btn.addEventListener('click', function () {
+            if (!hasAccess(p.tier)) {
+              openUnlockModal('Unlock "' + p.label + '" with ' + (p.tier === 'business' ? 'VAULT33-BIZ' : 'HANDLEVAULT-PRO') + '.');
+              return;
+            }
+            state.mode = p.state.mode;
+            state.builder = Object.assign({}, p.state);
+            syncBuilderInputs();
+            saveState();
+            renderAll();
+          });
+          strip.appendChild(btn);
+        });
+      }
+
+      function renderAngleGrid() {
+        var grid = document.getElementById('angleGrid');
+        grid.innerHTML = '';
+        ANGLES.forEach(function (a) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'angle-btn' + (state.builder.angle === a ? ' active' : '');
+          btn.textContent = a;
+          btn.addEventListener('click', function () {
+            state.builder.angle = a;
+            saveState();
+            renderAngleGrid();
+            renderOutputsAndMeter();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function syncBuilderInputs() {
+        document.getElementById('inputTopic').value = state.builder.topic || '';
+        document.getElementById('inputViewer').value = state.builder.viewer || '';
+        document.getElementById('inputPain').value = state.builder.pain || '';
+        document.getElementById('inputPayoff').value = state.builder.payoff || '';
+        document.getElementById('inputVisual').value = state.builder.visual || '';
+        document.getElementById('inputBroll').value = state.builder.broll || '';
+      }
+
+      function getFilteredPets() {
+        if (state.petMood === 'All') return PETS_33;
+        return PETS_33.filter(function (p) { return p.mood === state.petMood; });
+      }
+
+      function renderDeskPets() {
+        var card = document.getElementById('deskPetsCard');
+        var toggleBtn = document.getElementById('togglePetsBtn');
+        toggleBtn.textContent = state.showPets ? 'Desk Pets: On' : 'Desk Pets: Off';
+        if (!state.showPets) {
+          card.classList.add('hidden');
+          return;
+        }
+        card.classList.remove('hidden');
+
+        var moodSelect = document.getElementById('petMoodSelect');
+        if (!moodSelect.options.length) {
+          ['All', 'Focused', 'Playful', 'Curious', 'Cheering', 'Calm'].forEach(function (m) {
+            var opt = document.createElement('option');
+            opt.value = m;
+            opt.textContent = 'Mood: ' + m;
+            moodSelect.appendChild(opt);
+          });
+        }
+        moodSelect.value = state.petMood;
+
+        var list = getFilteredPets();
+        var item = list[state.petIndex % list.length] || PETS_33[0];
+        document.getElementById('petPromptMeta').innerHTML =
+          '<span class="mono">#' + String(item.num).padStart(2, '0') + '/33</span>' +
+          '<span>·</span><span>' + item.pet + '</span>' +
+          '<span>·</span><span>' + item.mood + '</span>';
+        document.getElementById('petPromptText').textContent = item.template + ' (' + item.note + ')';
+      }
+
+      function copyText(text, btnEl, originalLabel) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        if (btnEl) {
+          btnEl.textContent = 'Copied!';
+          setTimeout(function () {
+            btnEl.textContent = originalLabel;
+          }, 1400);
+        }
+      }
+
+      function saveHookToVault(text, angleLabel) {
+        state.savedHooks.unshift({
+          id: 'vh-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          mode: state.mode,
+          angle: angleLabel || state.builder.angle,
+          topic: state.builder.topic,
+          visual: state.builder.visual,
+          text: text,
+          createdAt: new Date().toISOString()
+        });
+        saveState();
+        updateVaultNavCount();
+        renderVault();
+      }
+
+      function updateVaultNavCount() {
+        document.getElementById('navVaultBtn').textContent = 'Saved Vault (' + state.savedHooks.length + ')';
+      }
+
+      function buildActiveOutputText() {
+        var hooks = generateVariations();
+        var b = state.builder;
+        var tab = state.outputTab;
+        if (tab === 'variations') {
+          return hooks.map(function (h, i) { return (i + 1) + '. [' + h.angle + '] ' + h.text; }).join('\n\n');
+        }
+        if (tab === 'voiceover') {
+          return hooks.slice(0, 3).map(function (h, i) {
+            return 'Take ' + (i + 1) + '\nVO (0-3s): ' + h.text + '\nOn-Screen Text: ' + clean(b.visual, 'Fix this in 3s') + '\nB-Roll Cue: ' + clean(b.broll, 'Clean tight framing');
+          }).join('\n\n---\n\n');
+        }
+        if (tab === 'caption') {
+          return hooks[0].text + '\n\nMost ' + clean(b.viewer, 'creators') + ' struggle because ' + clean(b.pain, 'the opener is too slow') + '.\nUse ' + clean(b.topic, 'this framework') + ' to ' + clean(b.payoff, 'keep viewers watching') + '.\n\nSave this for your next draft.\n\n---\nDM Opener:\nHey! Noticed you work on ' + clean(b.topic, 'content') + '—put together a quick 3-line hook pack to help ' + clean(b.payoff, 'lift watch time') + '. Want me to send it?';
+        }
+        if (tab === 'ab') {
+          var vA = hooks[0].text;
+          var savedAngle = b.angle;
+          b.angle = savedAngle === 'Contrarian' ? 'Curiosity' : 'Contrarian';
+          var vB = generateVariations()[0].text;
+          b.angle = 'Proof';
+          var vC = generateVariations()[0].text;
+          b.angle = savedAngle;
+          return 'Variant A (' + savedAngle + '): ' + vA + '\n\nVariant B (Contrast): ' + vB + '\n\nVariant C (Proof): ' + vC;
+        }
+        return [
+          'Pin Comment 1: Which hook would stop your scroll faster — A or B?',
+          'Pin Comment 2: Want the 3-step ' + clean(b.topic, 'hook') + ' checklist? Reply "VAULT" below.',
+          'Pin Comment 3: Save this before filming your next ' + clean(b.mode, 'short') + ' so you skip ' + clean(b.pain, 'early drop-off') + '.',
+          'Reply Trigger 4: Drop your current niche below and I will rewrite your opening 6 words.'
+        ].join('\n\n');
+      }
+
+      function renderOutputsAndMeter() {
+        var hooks = generateVariations();
+        var lead = hooks[0];
+        var meter = computeMeter(lead);
+
+        document.getElementById('meterOverall').textContent = meter.overall + ' / 100';
+        document.getElementById('scoreClarity').textContent = meter.clarity + '%';
+        document.getElementById('barClarity').style.width = meter.clarity + '%';
+        document.getElementById('scoreCuriosity').textContent = meter.curiosity + '%';
+        document.getElementById('barCuriosity').style.width = meter.curiosity + '%';
+        document.getElementById('scoreBrevity').textContent = meter.brevity + '%';
+        document.getElementById('barBrevity').style.width = meter.brevity + '%';
+
+        var noteText = lead.words <= 14
+          ? 'Strong 3-second pacing (' + lead.words + ' words · ~' + lead.seconds + 's spoken).'
+          : 'Lead hook is ' + lead.words + ' words (~' + lead.seconds + 's). Trim 2–3 filler words for sharper 3s hold.';
+        document.getElementById('meterSummary').textContent = noteText;
+
+        var container = document.getElementById('outputContainer');
+        container.innerHTML = '';
+        var b = state.builder;
+
+        if (state.outputTab === 'variations') {
+          var listEl = document.createElement('div');
+          listEl.className = 'output-list';
+          hooks.forEach(function (h, idx) {
+            var row = document.createElement('div');
+            row.className = 'output-item';
+            row.innerHTML =
+              '<div style="flex:1; min-width:0;">' +
+                '<div class="meta-line"><span class="mono">0' + (idx + 1) + '</span><span>·</span><span>' + escapeHtml(h.angle) + '</span><span>·</span><span class="mono">' + h.words + ' words (' + h.seconds + 's)</span></div>' +
+                '<p class="hook-copy">' + escapeHtml(h.text) + '</p>' +
+                '<p class="hook-note">' + escapeHtml(h.note) + '</p>' +
+              '</div>' +
+              '<div style="display:flex; gap:6px; flex-shrink:0;"></div>';
+            var actions = row.lastElementChild;
+            var cBtn = document.createElement('button');
+            cBtn.type = 'button';
+            cBtn.className = 'btn-secondary';
+            cBtn.textContent = 'Copy';
+            cBtn.addEventListener('click', function () { copyText(h.text, cBtn, 'Copy'); });
+            var sBtn = document.createElement('button');
+            sBtn.type = 'button';
+            sBtn.className = 'btn-soft';
+            sBtn.textContent = 'Save';
+            sBtn.addEventListener('click', function () {
+              saveHookToVault(h.text, h.angle);
+              sBtn.textContent = 'Saved';
+              setTimeout(function () { sBtn.textContent = 'Save'; }, 1200);
+            });
+            actions.appendChild(cBtn);
+            actions.appendChild(sBtn);
+            listEl.appendChild(row);
+          });
+          container.appendChild(listEl);
+          return;
+        }
+
+        if (state.outputTab === 'voiceover') {
+          hooks.slice(0, 3).forEach(function (h, idx) {
+            var block = document.createElement('div');
+            block.className = 'sub-block';
+            var vo = h.text;
+            var onScreen = clean(b.visual, 'Fix this in 3s');
+            var broll = clean(b.broll, 'Tight framing on main subject');
+            block.innerHTML =
+              '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">' +
+                '<span class="meta-line" style="margin:0;"><strong>Take ' + (idx + 1) + '</strong><span>·</span><span class="mono">' + h.seconds + 's spoken</span></span>' +
+              '</div>' +
+              '<p style="margin:0 0 8px; font-weight:500;">VO (0–3s): ' + escapeHtml(vo) + '</p>' +
+              '<p style="margin:0 0 6px; font-size:0.875rem; color:var(--accent); font-weight:600;">On-Screen Text: ' + escapeHtml(onScreen) + '</p>' +
+              '<p class="hook-note">B-Roll / Visual Cue: ' + escapeHtml(broll) + '</p>';
+            var copyTakeBtn = document.createElement('button');
+            copyTakeBtn.type = 'button';
+            copyTakeBtn.className = 'btn-secondary';
+            copyTakeBtn.textContent = 'Copy Take';
+            copyTakeBtn.addEventListener('click', function () {
+              copyText('VO: ' + vo + '\nOn-Screen: ' + onScreen + '\nB-Roll: ' + broll, copyTakeBtn, 'Copy Take');
+            });
+            block.firstElementChild.appendChild(copyTakeBtn);
+            container.appendChild(block);
+          });
+          return;
+        }
+
+        if (state.outputTab === 'caption') {
+          var capBody = hooks[0].text + '\n\nMost ' + clean(b.viewer, 'creators') + ' run into trouble because ' + clean(b.pain, 'the first 3 seconds stall') + '.\n\nHere is the cleaner route with ' + clean(b.topic, 'this structure') + ':\n1. Name who it is for immediately.\n2. Contrast the mistake with one shift.\n3. Deliver the promise to ' + clean(b.payoff, 'keep retention high') + '.\n\nSave this for your next post.';
+          var dmText = 'Hey! Saw you are working on ' + clean(b.topic, 'your content') + '—I put together a quick 3-line hook pack to help ' + clean(b.viewer, 'creators') + ' ' + clean(b.payoff, 'boost watch time') + '. Want me to drop it here?';
+
+          var capBlock = document.createElement('div');
+          capBlock.className = 'sub-block';
+          capBlock.innerHTML =
+            '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong style="font-size:0.875rem;">Social Post / Reel Caption</strong></div>' +
+            '<p style="white-space:pre-line; margin:0; font-size:0.875rem;">' + escapeHtml(capBody) + '</p>';
+          var c1 = document.createElement('button');
+          c1.type = 'button';
+          c1.className = 'btn-secondary';
+          c1.textContent = 'Copy Caption';
+          c1.addEventListener('click', function () { copyText(capBody, c1, 'Copy Caption'); });
+          capBlock.firstElementChild.appendChild(c1);
+
+          var dmBlock = document.createElement('div');
+          dmBlock.className = 'sub-block';
+          dmBlock.innerHTML =
+            '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong style="font-size:0.875rem;">Short 1-on-1 DM Opener</strong></div>' +
+            '<p style="margin:0; font-size:0.875rem;">' + escapeHtml(dmText) + '</p>';
+          var c2 = document.createElement('button');
+          c2.type = 'button';
+          c2.className = 'btn-secondary';
+          c2.textContent = 'Copy DM';
+          c2.addEventListener('click', function () { copyText(dmText, c2, 'Copy DM'); });
+          dmBlock.firstElementChild.appendChild(c2);
+
+          container.appendChild(capBlock);
+          container.appendChild(dmBlock);
+          return;
+        }
+
+        if (state.outputTab === 'ab') {
+          var saved = b.angle;
+          var varA = hooks[0].text;
+          b.angle = saved === 'Contrarian' ? 'Curiosity' : 'Contrarian';
+          var varB = generateVariations()[0].text;
+          b.angle = 'Proof';
+          var varC = generateVariations()[0].text;
+          b.angle = saved;
+
+          var variants = [
+            { slot: 'A', label: saved + ' Angle', text: varA, hyp: 'Baseline angle test for 3-second hold rate.' },
+            { slot: 'B', label: (saved === 'Contrarian' ? 'Curiosity' : 'Contrarian') + ' Contrast', text: varB, hyp: 'Tests whether tension or debate lifts completion & comments.' },
+            { slot: 'C', label: 'Proof / Blueprint', text: varC, hyp: 'Tests whether tangible proof drives higher saves/bookmarks.' }
+          ];
+          variants.forEach(function (v) {
+            var block = document.createElement('div');
+            block.className = 'sub-block';
+            block.innerHTML =
+              '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
+                '<span class="meta-line" style="margin:0;"><strong class="mono" style="color:var(--accent);">Variant ' + v.slot + '</strong><span>·</span><span>' + escapeHtml(v.label) + '</span></span>' +
+              '</div>' +
+              '<p class="hook-copy">' + escapeHtml(v.text) + '</p>' +
+              '<p class="hook-note">' + escapeHtml(v.hyp) + '</p>';
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn-secondary';
+            btn.textContent = 'Copy ' + v.slot;
+            btn.addEventListener('click', function () { copyText(v.text, btn, 'Copy ' + v.slot); });
+            block.firstElementChild.appendChild(btn);
+            container.appendChild(block);
+          });
+          return;
+        }
+
+        // Reply & Comment Pin Triggers
+        var triggers = [
+          { title: 'Pinned A/B Poll Prompt', text: 'Which opener would stop your scroll faster on ' + clean(b.topic, 'this') + ' — A or B?' },
+          { title: 'DM Keyword Fulfill Pin', text: 'Want the 1-page ' + clean(b.topic, 'hook') + ' checklist? Reply "VAULT" and I will send the link.' },
+          { title: 'Save-For-Later Nudge', text: 'Save this post before filming your next clip so you avoid ' + clean(b.pain, 'early drop-off') + '.' },
+          { title: 'Niche Rewrite Invitation', text: 'Drop your niche in the replies and I will rewrite your first 6 words below.' }
+        ];
+        triggers.forEach(function (tr) {
+          var block = document.createElement('div');
+          block.className = 'sub-block';
+          block.innerHTML =
+            '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
+              '<strong style="font-size:0.8125rem; color:var(--text-secondary);">' + escapeHtml(tr.title) + '</strong>' +
+            '</div>' +
+            '<p style="margin:0; font-size:0.9375rem;">' + escapeHtml(tr.text) + '</p>';
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-secondary';
+          btn.textContent = 'Copy Trigger';
+          btn.addEventListener('click', function () { copyText(tr.text, btn, 'Copy Trigger'); });
+          block.firstElementChild.appendChild(btn);
+          container.appendChild(block);
+        });
+      }
+
+      // =========================================================================
+      // LIBRARIES VIEW (5 x 33 = 165 ITEMS)
+      // =========================================================================
+      function getActiveLibraryArray() {
+        if (state.libTab === 'core') return CORE_33;
+        if (state.libTab === 'advance') return ADVANCE_33;
+        if (state.libTab === 'extras') return EXTRAS_33;
+        if (state.libTab === 'custom') return state.customItems;
+        return PETS_33;
+      }
+
+      function renderLibraries() {
+        var items = getActiveLibraryArray();
+        var cats = ['All'];
+        items.forEach(function (it) {
+          if (cats.indexOf(it.category) === -1) cats.push(it.category);
+        });
+        if (cats.indexOf(state.libCategory) === -1) state.libCategory = 'All';
+
+        var chipsEl = document.getElementById('libFilterChips');
+        chipsEl.innerHTML = '';
+        cats.forEach(function (cat) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = state.libCategory === cat ? 'btn-primary' : 'btn-secondary';
+          btn.style.padding = '5px 10px';
+          btn.style.fontSize = '0.75rem';
+          btn.textContent = cat;
+          btn.addEventListener('click', function () {
+            state.libCategory = cat;
+            renderLibraries();
+          });
+          chipsEl.appendChild(btn);
+        });
+
+        var q = (state.libSearch || '').trim().toLowerCase();
+        var filtered = items.filter(function (it) {
+          if (state.libCategory !== 'All' && it.category !== state.libCategory) return false;
+          if (!q) return true;
+          return (
+            it.title.toLowerCase().indexOf(q) !== -1 ||
+            it.category.toLowerCase().indexOf(q) !== -1 ||
+            it.template.toLowerCase().indexOf(q) !== -1 ||
+            it.note.toLowerCase().indexOf(q) !== -1
+          );
+        });
+
+        var grid = document.getElementById('libraryGrid');
+        grid.innerHTML = '';
+
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center;"><p style="margin:0 0 8px; font-weight:600;">No matching library entries</p><p class="hook-note">Clear your search filter to see all 33 entries in this library.</p></div>';
+          return;
+        }
+
+        filtered.forEach(function (it) {
+          var unlocked = hasAccess(it.tier);
+          var card = document.createElement('article');
+          card.className = 'lib-card' + (unlocked ? '' : ' locked');
+
+          var tierLabel = it.tier === 'pro' ? 'Pro' : it.tier === 'business' ? 'Business' : 'Free';
+          var renderedText = state.libTab === 'pets' ? it.template : fillTemplate(it.template);
+
+          card.innerHTML =
+            '<div>' +
+              '<div class="meta-line">' +
+                '<span class="mono">#' + String(it.num).padStart(2, '0') + '</span>' +
+                '<span>·</span><span>' + escapeHtml(it.category) + '</span>' +
+                '<span>·</span><span>' + (unlocked ? tierLabel : 'Locked (' + tierLabel + ')') + '</span>' +
+              '</div>' +
+              '<h3 style="margin:0 0 6px; font-size:0.9375rem; font-weight:600;">' + escapeHtml(it.title) + '</h3>' +
+              '<p style="margin:0 0 6px; font-size:0.875rem;">' + escapeHtml(unlocked ? renderedText : it.template.slice(0, 56) + '... (Unlock ' + tierLabel + ' to insert)') + '</p>' +
+              '<p class="hook-note">' + escapeHtml(it.note) + '</p>' +
+            '</div>' +
+            '<div class="lib-card-footer"></div>';
+
+          var footer = card.lastElementChild;
+
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn-secondary';
+          copyBtn.textContent = unlocked ? 'Copy' : 'Unlock';
+          copyBtn.addEventListener('click', function () {
+            if (!unlocked) {
+              openUnlockModal('Unlock ' + it.title + ' with ' + (it.tier === 'business' ? 'VAULT33-BIZ' : 'HANDLEVAULT-PRO') + '.');
+              return;
+            }
+            copyText(renderedText, copyBtn, 'Copy');
+          });
+          footer.appendChild(copyBtn);
+
+          if (state.libTab === 'custom' && unlocked) {
+            var editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'btn-secondary';
+            editBtn.textContent = 'Edit';
+            editBtn.addEventListener('click', function () {
+              var updated = prompt('Edit custom template (supports {topic}, {viewer}, {pain}, {payoff}):', it.template);
+              if (updated && updated.trim()) {
+                it.template = updated.trim();
+                saveState();
+                renderLibraries();
+              }
+            });
+            footer.appendChild(editBtn);
+          }
+
+          var insertBtn = document.createElement('button');
+          insertBtn.type = 'button';
+          insertBtn.className = 'btn-soft';
+          insertBtn.textContent = state.libTab === 'pets' ? 'Activate Pet' : 'Insert into Builder';
+          insertBtn.addEventListener('click', function () {
+            if (!unlocked) {
+              openUnlockModal('Unlock ' + it.title + ' with ' + (it.tier === 'business' ? 'VAULT33-BIZ' : 'HANDLEVAULT-PRO') + '.');
+              return;
+            }
+            if (state.libTab === 'pets') {
+              state.showPets = true;
+              state.petMood = 'All';
+              state.petIndex = it.num - 1;
+              saveState();
+              switchView('builder');
+              renderDeskPets();
+              return;
+            }
+            if (it.angle && ANGLES.indexOf(it.angle) !== -1) {
+              state.builder.angle = it.angle;
+            }
+            state.builder.visual = it.title;
+            syncBuilderInputs();
+            saveState();
+            switchView('builder');
+            renderAll();
+          });
+          footer.appendChild(insertBtn);
+
+          grid.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // SAVED VAULT VIEW
+      // =========================================================================
+      function renderVault() {
+        var container = document.getElementById('vaultContainer');
+        container.innerHTML = '';
+        if (!state.savedHooks.length) {
+          container.innerHTML =
+            '<div class="card" style="text-align:center; padding:40px 20px;">' +
+              '<p style="margin:0 0 8px; font-weight:600;">Your Hook Vault is empty</p>' +
+              '<p class="hook-note" style="margin-bottom:16px;">Generate a hook in Studio Builder and click Save to Vault to store it here.</p>' +
+            '</div>';
+          return;
+        }
+        var grid = document.createElement('div');
+        grid.className = 'vault-grid';
+        state.savedHooks.forEach(function (item) {
+          var card = document.createElement('article');
+          card.className = 'card';
+          card.style.marginTop = '0';
+          card.innerHTML =
+            '<div class="meta-line">' +
+              '<span>' + escapeHtml(item.mode) + '</span><span>·</span>' +
+              '<span>' + escapeHtml(item.angle) + '</span><span>·</span>' +
+              '<span class="mono">' + new Date(item.createdAt).toLocaleDateString() + '</span>' +
+            '</div>' +
+            '<p class="hook-copy">' + escapeHtml(item.text) + '</p>' +
+            '<p class="hook-note" style="margin-bottom:12px;">On-screen cue: ' + escapeHtml(item.visual || item.topic) + '</p>' +
+            '<div style="display:flex; justify-content:space-between; gap:8px; padding-top:10px; border-top:1px solid var(--border-color);"></div>';
+
+          var bar = card.lastElementChild;
+          var cBtn = document.createElement('button');
+          cBtn.type = 'button';
+          cBtn.className = 'btn-secondary';
+          cBtn.textContent = 'Copy';
+          cBtn.addEventListener('click', function () { copyText(item.text, cBtn, 'Copy'); });
+
+          var dBtn = document.createElement('button');
+          dBtn.type = 'button';
+          dBtn.className = 'btn-secondary';
+          dBtn.textContent = 'Delete';
+          dBtn.addEventListener('click', function () {
+            state.savedHooks = state.savedHooks.filter(function (h) { return h.id !== item.id; });
+            saveState();
+            updateVaultNavCount();
+            renderVault();
+          });
+
+          bar.appendChild(cBtn);
+          bar.appendChild(dBtn);
+          grid.appendChild(card);
+        });
+        container.appendChild(grid);
+      }
+
+      // =========================================================================
+      // NAVIGATION, MODALS & EVENTS
+      // =========================================================================
+      function switchView(viewId) {
+        state.view = viewId;
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-view') === viewId);
+        });
+        document.querySelectorAll('.view-panel').forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'view-' + viewId);
+        });
+        if (viewId === 'libraries') renderLibraries();
+        if (viewId === 'vault') renderVault();
+      }
+
+      function openUnlockModal(msg) {
+        document.getElementById('unlockFeedback').textContent = msg || '';
+        document.getElementById('unlockFeedback').style.color = 'var(--text-secondary)';
+        document.getElementById('unlockModal').classList.add('open');
+      }
+
+      function closeUnlockModal() {
+        document.getElementById('unlockModal').classList.remove('open');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderAll() {
+        applyTheme(state.theme);
+        renderThemeSelect();
+        renderTierBadge();
+        renderModeStrip();
+        renderProPresetsStrip();
+        renderAngleGrid();
+        renderDeskPets();
+        renderOutputsAndMeter();
+        updateVaultNavCount();
+      }
+
+      // Wire static controls
+      document.getElementById('brandLink').addEventListener('click', function (e) {
+        e.preventDefault();
+        switchView('builder');
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchView(btn.getAttribute('data-view'));
+        });
+      });
+
+      document.getElementById('themeSelect').addEventListener('change', function (e) {
+        var chosenId = e.target.value;
+        var themeObj = THEMES.find(function (t) { return t.id === chosenId; });
+        if (themeObj && !hasAccess(themeObj.tier)) {
+          e.target.value = state.theme;
+          openUnlockModal('Unlock "' + themeObj.label + '" with ' + (themeObj.tier === 'business' ? 'VAULT33-BIZ' : 'HANDLEVAULT-PRO') + '.');
+          return;
+        }
+        state.theme = chosenId;
+        applyTheme(chosenId);
+        saveState();
+      });
+
+      document.getElementById('togglePetsBtn').addEventListener('click', function () {
+        state.showPets = !state.showPets;
+        saveState();
+        renderDeskPets();
+      });
+
+      document.getElementById('petMoodSelect').addEventListener('change', function (e) {
+        state.petMood = e.target.value;
+        state.petIndex = 0;
+        saveState();
+        renderDeskPets();
+      });
+
+      document.getElementById('nextPetPromptBtn').addEventListener('click', function () {
+        var list = getFilteredPets();
+        state.petIndex = (state.petIndex + 1) % list.length;
+        saveState();
+        renderDeskPets();
+      });
+
+      document.getElementById('applyPetNudgeBtn').addEventListener('click', function () {
+        // Rotate angle & trim extra filler spaces on inputs
+        var nextIdx = (ANGLES.indexOf(state.builder.angle) + 1) % ANGLES.length;
+        state.builder.angle = ANGLES[nextIdx];
+        state.builder.topic = state.builder.topic.replace(/\b(actually|really|very|just)\b/gi, '').replace(/\s{2,}/g, ' ').trim();
+        syncBuilderInputs();
+        saveState();
+        renderAngleGrid();
+        renderOutputsAndMeter();
+      });
+
+      document.getElementById('resetModeBtn').addEventListener('click', function () {
+        var m = STARTER_MODES.find(function (x) { return x.id === state.mode; }) || STARTER_MODES[0];
+        state.builder = Object.assign({}, m.defaults);
+        syncBuilderInputs();
+        saveState();
+        renderAll();
+      });
+
+      ['inputTopic', 'inputViewer', 'inputPain', 'inputPayoff', 'inputVisual', 'inputBroll'].forEach(function (id) {
+        var fieldMap = {
+          inputTopic: 'topic',
+          inputViewer: 'viewer',
+          inputPain: 'pain',
+          inputPayoff: 'payoff',
+          inputVisual: 'visual',
+          inputBroll: 'broll'
+        };
+        document.getElementById(id).addEventListener('input', function (e) {
+          state.builder[fieldMap[id]] = e.target.value;
+          saveState();
+          renderOutputsAndMeter();
+        });
+      });
+
+      document.querySelectorAll('#outputTabs .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.outputTab = btn.getAttribute('data-output');
+          document.querySelectorAll('#outputTabs .seg-btn').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderOutputsAndMeter();
+        });
+      });
+
+      document.getElementById('copyActiveOutputBtn').addEventListener('click', function (e) {
+        copyText(buildActiveOutputText(), e.target, 'Copy Output');
+      });
+
+      document.getElementById('saveLeadHookBtn').addEventListener('click', function (e) {
+        var lead = generateVariations()[0];
+        saveHookToVault(lead.text, lead.angle);
+        e.target.textContent = 'Saved!';
+        setTimeout(function () { e.target.textContent = 'Save to Vault'; }, 1200);
+      });
+
+      document.getElementById('vaultSaveCurrentBtn').addEventListener('click', function () {
+        var lead = generateVariations()[0];
+        saveHookToVault(lead.text, lead.angle);
+      });
+
+      document.getElementById('vaultClearBtn').addEventListener('click', function () {
+        state.savedHooks = [];
+        saveState();
+        updateVaultNavCount();
+        renderVault();
+      });
+
+      document.querySelectorAll('#libraryTabs .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.libTab = btn.getAttribute('data-lib');
+          state.libCategory = 'All';
+          document.querySelectorAll('#libraryTabs .seg-btn').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderLibraries();
+        });
+      });
+
+      document.getElementById('libSearchInput').addEventListener('input', function (e) {
+        state.libSearch = e.target.value;
+        renderLibraries();
+      });
+
+      // JSON Export / Import
+      document.getElementById('exportJsonBtn').addEventListener('click', function () {
+        var payload = {
+          app: 'HandleVault #3: 5-in-1 Hook Vault Builder',
+          exportedAt: new Date().toISOString(),
+          theme: state.theme,
+          mode: state.mode,
+          builder: state.builder,
+          savedHooks: state.savedHooks,
+          customItems: state.customItems
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'handlevault-hook-preset.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('importJsonBtn').addEventListener('click', function () {
+        document.getElementById('importJsonInput').click();
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var status = document.getElementById('importStatusMsg');
+          try {
+            var data = JSON.parse(reader.result);
+            if (!data || !data.builder) {
+              status.textContent = 'Invalid HandleVault preset file.';
+              return;
+            }
+            if (data.mode) state.mode = data.mode;
+            state.builder = Object.assign({}, state.builder, data.builder);
+            if (Array.isArray(data.savedHooks)) state.savedHooks = data.savedHooks;
+            if (Array.isArray(data.customItems) && data.customItems.length === 33) state.customItems = data.customItems;
+            if (data.theme) {
+              var tObj = THEMES.find(function (t) { return t.id === data.theme; });
+              if (tObj && hasAccess(tObj.tier)) state.theme = data.theme;
+            }
+            syncBuilderInputs();
+            saveState();
+            renderAll();
+            status.textContent = 'Imported preset from ' + file.name + '!';
+          } catch (err) {
+            status.textContent = 'Could not parse JSON file.';
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Ko-fi Unlock Modal Events
+      document.getElementById('tierActionBtn').addEventListener('click', function () {
+        openUnlockModal('');
+      });
+
+      document.getElementById('closeUnlockModalBtn').addEventListener('click', closeUnlockModal);
+
+      document.getElementById('unlockModal').addEventListener('click', function (e) {
+        if (e.target === this) closeUnlockModal();
+      });
+
+      document.getElementById('unlockForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var code = (document.getElementById('unlockCodeInput').value || '').trim().toUpperCase();
+        var fb = document.getElementById('unlockFeedback');
+        if (code === 'HANDLEVAULT-PRO') {
+          state.unlockedTier = 'pro';
+          localStorage.setItem(STORAGE_UNLOCK_KEY, 'pro');
+          fb.textContent = 'Starter Pro unlocked! Pro themes, presets, and 33x playbooks are now active.';
+          fb.style.color = 'var(--good)';
+          document.getElementById('unlockCodeInput').value = '';
+          renderAll();
+          if (state.view === 'libraries') renderLibraries();
+          return;
+        }
+        if (code === 'VAULT33-BIZ') {
+          state.unlockedTier = 'business';
+          localStorage.setItem(STORAGE_UNLOCK_KEY, 'business');
+          fb.textContent = 'Business Tier unlocked! All themes, presets, and full 5x33 commercial playbooks are active.';
+          fb.style.color = 'var(--good)';
+          document.getElementById('unlockCodeInput').value = '';
+          renderAll();
+          if (state.view === 'libraries') renderLibraries();
+          return;
+        }
+        fb.textContent = 'Unrecognized unlock code. Check your Ko-fi receipt (HANDLEVAULT-PRO or VAULT33-BIZ).';
+        fb.style.color = 'var(--danger)';
+      });
+
+      document.getElementById('resetTierBtn').addEventListener('click', function () {
+        state.unlockedTier = 'free';
+        localStorage.removeItem(STORAGE_UNLOCK_KEY);
+        var currentTheme = THEMES.find(function (t) { return t.id === state.theme; });
+        if (currentTheme && !hasAccess(currentTheme.tier)) {
+          state.theme = 'studio-light';
+        }
+        saveState();
+        document.getElementById('unlockFeedback').textContent = 'Reset to Free Tier.';
+        document.getElementById('unlockFeedback').style.color = 'var(--text-secondary)';
+        renderAll();
+        if (state.view === 'libraries') renderLibraries();
+      });
+
+      // Boot
+      loadPersistedState();
+      syncBuilderInputs();
+      renderAll();
+    })();
+  </script>
+</body>
 </html>
