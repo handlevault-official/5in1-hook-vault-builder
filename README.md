@@ -8,6 +8,12 @@
 
 `https://handlevault-official.github.io/5in1-hook-vault-builder/`
 
+<br />
+
+<a href="https://handlevault-official.github.io/5in1-hook-vault-builder/">
+  <img src="./hook-vault-builder-showcase.svg" alt="5-in-1 Hook Vault Builder Studio Preview" width="100%" />
+</a>
+
 </div>
 
 ---
