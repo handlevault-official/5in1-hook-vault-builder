@@ -702,8 +702,10 @@
       color: var(--text-primary);
       border: 1px solid var(--border-color);
       border-radius: 14px;
-      max-width: 560px;
+      max-width: 580px;
       width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
       padding: 24px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     }
@@ -836,6 +838,16 @@
                   <label class="field-label" for="inputBroll">B-Roll / Framing Cue</label>
                   <input type="text" id="inputBroll" class="input-control" placeholder="e.g. Tight crop-in on timeline edit" />
                 </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="inputTone">Tone Slider / Modifier</label>
+                <select id="inputTone" class="select-control" style="width:100%;">
+                  <option value="Balanced">Balanced · Clear Creator Voice</option>
+                  <option value="Calm">Calm · Low-Key Authority</option>
+                  <option value="Sharp">Sharp · Punchy Directness</option>
+                  <option value="Urgent">Urgent · High-Intent Action</option>
+                </select>
               </div>
             </div>
           </div>
@@ -1002,6 +1014,15 @@
           </div>
         </div>
       </div>
+
+      <div class="card" style="margin-top:20px;">
+        <div class="card-header">
+          <h2 class="card-title">VIP Partner &amp; Business Monthly JSON Pack</h2>
+          <span class="meta-line" style="margin:0;">Requires Tier 3 / Tier 4 (VAULT33-BIZ)</span>
+        </div>
+        <p class="page-subtitle" style="margin-bottom:14px;">Download a ready-to-import agency &amp; creator JSON preset bundle featuring multi-platform hook variations and commercial campaign templates.</p>
+        <button type="button" class="btn-soft" id="downloadVipPackBtn">Download Business / VIP Preset Pack (.json)</button>
+      </div>
     </section>
 
   </main>
@@ -1015,32 +1036,52 @@
       </div>
 
       <p style="font-size:0.875rem; color:var(--text-secondary); margin:0 0 14px;">
-        Support HandleVault on Ko-fi to unlock Pro themes, extra starter presets, and full 5x33 commercial playbooks.
+        Support HandleVault on Ko-fi to unlock Pro themes, extra presets, and full 5x33 commercial playbooks.
       </p>
 
       <div class="tier-row">
         <div style="display:flex; justify-content:space-between; font-weight:600; font-size:0.875rem;">
-          <span>Starter Pro ($19)</span>
-          <span class="mono">HANDLEVAULT-PRO</span>
+          <span>Tier 1 — Supporter ($4)</span>
+          <span class="mono">Free + Support</span>
         </div>
         <p style="margin:4px 0 0; font-size:0.8125rem; color:var(--text-muted);">
-          Unlocks Cyber Neon Vault &amp; Sunset Editorial themes, Pro starter presets, and Pro hook packs (33x Advance library).
+          Studio support, early previews, and full access to the free 5-in-1 starter modes.
         </p>
       </div>
 
       <div class="tier-row">
         <div style="display:flex; justify-content:space-between; font-weight:600; font-size:0.875rem;">
-          <span>Business ($59)</span>
-          <span class="mono">VAULT33-BIZ</span>
+          <span>Tier 2 — Starter Pro ($19)</span>
+          <span class="mono">HANDLEVAULT-PRO</span>
         </div>
         <p style="margin:4px 0 0; font-size:0.8125rem; color:var(--text-muted);">
-          Unlocks everything in Starter Pro plus Obsidian Gold &amp; Holographic Mint themes and full 5x33 commercial playbooks &amp; agency workflows.
+          Unlocks Pro themes (Cyber Neon Vault &amp; Sunset Editorial), extra presets, all 33x Core Hook Features, and all 33x Custom Features.
         </p>
       </div>
 
-      <div style="margin:16px 0;">
+      <div class="tier-row">
+        <div style="display:flex; justify-content:space-between; font-weight:600; font-size:0.875rem;">
+          <span>Tier 3 — Business ($59)</span>
+          <span class="mono">VAULT33-BIZ</span>
+        </div>
+        <p style="margin:4px 0 0; font-size:0.8125rem; color:var(--text-muted);">
+          Unlocks everything in Starter Pro plus Obsidian Gold &amp; Holographic Mint themes, all 5x33 libraries (Advance/Futuristic Angles, Extras, and Mochi &amp; Sesame prompts), and commercial/agency workflows.
+        </p>
+      </div>
+
+      <div class="tier-row">
+        <div style="display:flex; justify-content:space-between; font-weight:600; font-size:0.875rem;">
+          <span>Tier 4 — VIP Partner ($99)</span>
+          <span class="mono">VAULT33-BIZ</span>
+        </div>
+        <p style="margin:4px 0 0; font-size:0.8125rem; color:var(--text-muted);">
+          Full access via <span class="mono">VAULT33-BIZ</span> plus monthly custom JSON hook preset packs, priority feature requests, and priority support.
+        </p>
+      </div>
+
+      <div style="margin:14px 0;">
         <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noreferrer" class="btn-soft" style="text-decoration:none;">
-          Get Unlock Key on Ko-fi (handlevaultofficial)
+          Support &amp; Get Unlock Key on Ko-fi (handlevaultofficial)
         </a>
       </div>
 
@@ -1096,7 +1137,8 @@
             angle: 'Curiosity',
             payoff: 'hold 2x more viewers without fancy B-roll',
             visual: 'Stop losing second 3',
-            broll: 'Punch-in 12% on timeline cut while reading line 1'
+            broll: 'Punch-in 12% on timeline cut while reading line 1',
+            tone: 'Balanced'
           }
         },
         {
@@ -1111,7 +1153,8 @@
             angle: 'Proof',
             payoff: 'keep 65% of viewers through chapter two',
             visual: 'The 15-second intro bridge',
-            broll: 'Show retention graph spike over clean desk framing'
+            broll: 'Show retention graph spike over clean desk framing',
+            tone: 'Calm'
           }
         },
         {
@@ -1126,7 +1169,8 @@
             angle: 'Contrarian',
             payoff: 'turn passive scrollers into profile visitors',
             visual: '4-line cover grid',
-            broll: 'High-contrast cover slide with directional arrow cue'
+            broll: 'High-contrast cover slide with directional arrow cue',
+            tone: 'Sharp'
           }
         },
         {
@@ -1141,7 +1185,8 @@
             angle: 'Story',
             payoff: 'make beginners finish every step',
             visual: '3-checkpoint lesson map',
-            broll: 'Top-down whiteboard or tablet sketch reveal'
+            broll: 'Top-down whiteboard or tablet sketch reveal',
+            tone: 'Calm'
           }
         },
         {
@@ -1156,7 +1201,8 @@
             angle: 'Urgency',
             payoff: 'spot hidden sign-up leaks before launch day',
             visual: 'Reply "VAULT" for checklist',
-            broll: 'Cursor zoom onto real hero CTA rewrite'
+            broll: 'Cursor zoom onto real hero CTA rewrite',
+            tone: 'Urgent'
           }
         }
       ];
@@ -1174,7 +1220,8 @@
             angle: 'Proof',
             payoff: 'cut onboarding down to one 10-minute link',
             visual: '1-page agency onboarding',
-            broll: 'Split-screen old inbox vs clean 1-page tracker'
+            broll: 'Split-screen old inbox vs clean 1-page tracker',
+            tone: 'Sharp'
           }
         },
         {
@@ -1189,7 +1236,8 @@
             angle: 'Urgency',
             payoff: 'build daily launch curiosity without feeling salesy',
             visual: 'Day 1 to Day 7 hook map',
-            broll: 'Flip desk calendar card into frame on word 2'
+            broll: 'Flip desk calendar card into frame on word 2',
+            tone: 'Urgent'
           }
         },
         {
@@ -1204,7 +1252,8 @@
             angle: 'Contrarian',
             payoff: 'deliver 30 tested openers in one 45-minute sprint',
             visual: '30 hooks in 45 minutes',
-            broll: 'Zoom into structured client hook matrix table'
+            broll: 'Zoom into structured client hook matrix table',
+            tone: 'Sharp'
           }
         }
       ];
@@ -1227,27 +1276,27 @@
         { id: 'c10', num: 10, title: 'Hidden Friction Callout', category: 'Contrarian', tier: 'free', angle: 'Contrarian', template: 'The real reason {pain} is rarely effort—it is your {topic} sequence.', note: 'Great for carousel slide 1.' },
         { id: 'c11', num: 11, title: 'Zero-Fluff Routine', category: 'Listicle', tier: 'free', angle: 'Proof', template: 'Everything {viewer} need for {topic}, trimmed into one 60-second routine.', note: 'Cut all "Hey guys" intros completely.' },
         { id: 'c12', num: 12, title: 'Myth vs Reality Cross-Out', category: 'Contrarian', tier: 'free', angle: 'Contrarian', template: 'Everyone tells {viewer} to add more. Removing one step in {topic} helps you {payoff}.', note: 'Visually cross out the old rule.' },
-        { id: 'c13', num: 13, title: 'Live Teardown Opener', category: 'Proof', tier: 'free', angle: 'Proof', template: 'Let us rebuild a real {topic} draft right now so you can {payoff}.', note: 'Start mid-action with cursor moving.' },
-        { id: 'c14', num: 14, title: 'Quiet Truth Pattern Break', category: 'Contrarian', tier: 'free', angle: 'Contrarian', template: 'Quiet note for {viewer}: {topic} works better when it looks simpler.', note: 'Speak softer than typical feed videos.' },
-        { id: 'c15', num: 15, title: 'Time-Boxed Test', category: 'Urgency', tier: 'free', angle: 'Urgency', template: 'Can {viewer} actually {payoff} in 10 minutes using {topic}?', note: 'Add a real timer graphic on screen.' },
-        { id: 'c16', num: 16, title: 'Save-For-Later Map', category: 'Listicle', tier: 'free', angle: 'Urgency', template: 'Bookmark this {topic} map before your next post so you never hit {pain}.', note: 'Frame explicitly as a reusable reference.' },
-        { id: 'c17', num: 17, title: 'Draft Audit Ratio', category: 'Proof', tier: 'free', angle: 'Proof', template: 'I reviewed 20 {topic} drafts—17 shared the exact reason {pain}.', note: 'Back up the count with quick visual cuts.' },
-        { id: 'c18', num: 18, title: 'Post-Publish Reality', category: 'Curiosity', tier: 'free', angle: 'Curiosity', template: 'Nobody talks about what happens to {topic} right after {viewer} hit publish.', note: 'Move immediately into the first fix.' },
-        { id: 'c19', num: 19, title: 'Two-Word Swap', category: 'Proof', tier: 'free', angle: 'Proof', template: 'Swapping two words in your {topic} opener helps {viewer} {payoff}.', note: 'Highlight the swapped words in accent color.' },
-        { id: 'c20', num: 20, title: 'First-Step Clarity', category: 'Listicle', tier: 'free', angle: 'Curiosity', template: 'Start {topic} right here if {pain} keeps slowing you down.', note: 'Ideal for beginner tutorials.' },
-        { id: 'c21', num: 21, title: 'Direct ICP Callout', category: 'Urgency', tier: 'free', angle: 'Urgency', template: 'Built specifically for {viewer} tired of {pain}.', note: 'Lock relevance in the first 4 words.' },
-        { id: 'c22', num: 22, title: 'Reverse Engineering Rule', category: 'Contrarian', tier: 'free', angle: 'Contrarian', template: 'Write the ending of {topic} first if you truly want to {payoff}.', note: 'Explain why payoff-first sharpens hooks.' },
-        { id: 'c23', num: 23, title: 'Pre-Publish 3-Check Filter', category: 'Listicle', tier: 'free', angle: 'Proof', template: 'Run {topic} through these 3 checks before {viewer} publish anything.', note: 'Keep each check under 6 words on screen.' },
-        { id: 'c24', num: 24, title: 'No-Burnout Constraint', category: 'Story', tier: 'free', angle: 'Story', template: 'How {viewer} can {payoff} from {topic} without posting every single day.', note: 'Relieves audience fatigue instantly.' },
-        { id: 'c25', num: 25, title: 'Exact Structure Reveal', category: 'Curiosity', tier: 'free', angle: 'Curiosity', template: 'Here is the exact {topic} layout behind our cleanest win this month.', note: 'Place the layout card behind you.' },
-        { id: 'c26', num: 26, title: 'Cut the 30s Intro', category: 'Contrarian', tier: 'free', angle: 'Contrarian', template: 'You do not need a long intro for {topic}—you need this 6-word bridge.', note: 'Show cutting a bloated intro live.' },
-        { id: 'c27', num: 27, title: 'Viewer Mirror Question', category: 'Curiosity', tier: 'free', angle: 'Curiosity', template: 'Ever notice how {viewer} pause on {topic} only when the stake is crystal clear?', note: 'Direct camera eye contact.' },
-        { id: 'c28', num: 28, title: 'One-Page System', category: 'Listicle', tier: 'free', angle: 'Proof', template: 'Put your entire {topic} plan on one page to {payoff}.', note: 'Hold up a real printed 1-page sheet.' },
-        { id: 'c29', num: 29, title: 'Micro-Polish Upgrade', category: 'Proof', tier: 'free', angle: 'Proof', template: 'One small {topic} tweak that helps {viewer} {payoff} today.', note: 'Fast 20-second reel structure.' },
-        { id: 'c30', num: 30, title: 'Views Without Action Fix', category: 'Curiosity', tier: 'free', angle: 'Curiosity', template: 'Why {topic} gets impressions for {viewer}—but zero saves or replies.', note: 'Bridge attention directly to intent.' },
-        { id: 'c31', num: 31, title: 'Rapid A/B Split Opener', category: 'Proof', tier: 'free', angle: 'Proof', template: 'Same {topic}, two hooks—one helped {viewer} {payoff}, the other flopped.', note: 'Read Hook A and Hook B back to back.' },
-        { id: 'c32', num: 32, title: 'Deadline / Window Cue', category: 'Urgency', tier: 'free', angle: 'Urgency', template: 'Before your next {topic} goes live, fix the hidden leak causing {pain}.', note: 'Creates immediate pre-publish urgency.' },
-        { id: 'c33', num: 33, title: 'DM Keyword Offer Bridge', category: 'Urgency', tier: 'free', angle: 'Urgency', template: 'Want the {topic} template so you can {payoff}? Watch these 3 steps first.', note: 'Deliver real value before the CTA.' }
+        { id: 'c13', num: 13, title: 'Live Teardown Opener', category: 'Proof', tier: 'pro', angle: 'Proof', template: 'Let us rebuild a real {topic} draft right now so you can {payoff}.', note: 'Start mid-action with cursor moving.' },
+        { id: 'c14', num: 14, title: 'Quiet Truth Pattern Break', category: 'Contrarian', tier: 'pro', angle: 'Contrarian', template: 'Quiet note for {viewer}: {topic} works better when it looks simpler.', note: 'Speak softer than typical feed videos.' },
+        { id: 'c15', num: 15, title: 'Time-Boxed Test', category: 'Urgency', tier: 'pro', angle: 'Urgency', template: 'Can {viewer} actually {payoff} in 10 minutes using {topic}?', note: 'Add a real timer graphic on screen.' },
+        { id: 'c16', num: 16, title: 'Save-For-Later Map', category: 'Listicle', tier: 'pro', angle: 'Urgency', template: 'Bookmark this {topic} map before your next post so you never hit {pain}.', note: 'Frame explicitly as a reusable reference.' },
+        { id: 'c17', num: 17, title: 'Draft Audit Ratio', category: 'Proof', tier: 'pro', angle: 'Proof', template: 'I reviewed 20 {topic} drafts—17 shared the exact reason {pain}.', note: 'Back up the count with quick visual cuts.' },
+        { id: 'c18', num: 18, title: 'Post-Publish Reality', category: 'Curiosity', tier: 'pro', angle: 'Curiosity', template: 'Nobody talks about what happens to {topic} right after {viewer} hit publish.', note: 'Move immediately into the first fix.' },
+        { id: 'c19', num: 19, title: 'Two-Word Swap', category: 'Proof', tier: 'pro', angle: 'Proof', template: 'Swapping two words in your {topic} opener helps {viewer} {payoff}.', note: 'Highlight the swapped words in accent color.' },
+        { id: 'c20', num: 20, title: 'First-Step Clarity', category: 'Listicle', tier: 'pro', angle: 'Curiosity', template: 'Start {topic} right here if {pain} keeps slowing you down.', note: 'Ideal for beginner tutorials.' },
+        { id: 'c21', num: 21, title: 'Direct ICP Callout', category: 'Urgency', tier: 'pro', angle: 'Urgency', template: 'Built specifically for {viewer} tired of {pain}.', note: 'Lock relevance in the first 4 words.' },
+        { id: 'c22', num: 22, title: 'Reverse Engineering Rule', category: 'Contrarian', tier: 'pro', angle: 'Contrarian', template: 'Write the ending of {topic} first if you truly want to {payoff}.', note: 'Explain why payoff-first sharpens hooks.' },
+        { id: 'c23', num: 23, title: 'Pre-Publish 3-Check Filter', category: 'Listicle', tier: 'pro', angle: 'Proof', template: 'Run {topic} through these 3 checks before {viewer} publish anything.', note: 'Keep each check under 6 words on screen.' },
+        { id: 'c24', num: 24, title: 'No-Burnout Constraint', category: 'Story', tier: 'pro', angle: 'Story', template: 'How {viewer} can {payoff} from {topic} without posting every single day.', note: 'Relieves audience fatigue instantly.' },
+        { id: 'c25', num: 25, title: 'Exact Structure Reveal', category: 'Curiosity', tier: 'pro', angle: 'Curiosity', template: 'Here is the exact {topic} layout behind our cleanest win this month.', note: 'Place the layout card behind you.' },
+        { id: 'c26', num: 26, title: 'Cut the 30s Intro', category: 'Contrarian', tier: 'pro', angle: 'Contrarian', template: 'You do not need a long intro for {topic}—you need this 6-word bridge.', note: 'Show cutting a bloated intro live.' },
+        { id: 'c27', num: 27, title: 'Viewer Mirror Question', category: 'Curiosity', tier: 'pro', angle: 'Curiosity', template: 'Ever notice how {viewer} pause on {topic} only when the stake is crystal clear?', note: 'Direct camera eye contact.' },
+        { id: 'c28', num: 28, title: 'One-Page System', category: 'Listicle', tier: 'pro', angle: 'Proof', template: 'Put your entire {topic} plan on one page to {payoff}.', note: 'Hold up a real printed 1-page sheet.' },
+        { id: 'c29', num: 29, title: 'Micro-Polish Upgrade', category: 'Proof', tier: 'pro', angle: 'Proof', template: 'One small {topic} tweak that helps {viewer} {payoff} today.', note: 'Fast 20-second reel structure.' },
+        { id: 'c30', num: 30, title: 'Views Without Action Fix', category: 'Curiosity', tier: 'pro', angle: 'Curiosity', template: 'Why {topic} gets impressions for {viewer}—but zero saves or replies.', note: 'Bridge attention directly to intent.' },
+        { id: 'c31', num: 31, title: 'Rapid A/B Split Opener', category: 'Proof', tier: 'pro', angle: 'Proof', template: 'Same {topic}, two hooks—one helped {viewer} {payoff}, the other flopped.', note: 'Read Hook A and Hook B back to back.' },
+        { id: 'c32', num: 32, title: 'Deadline / Window Cue', category: 'Urgency', tier: 'pro', angle: 'Urgency', template: 'Before your next {topic} goes live, fix the hidden leak causing {pain}.', note: 'Creates immediate pre-publish urgency.' },
+        { id: 'c33', num: 33, title: 'DM Keyword Offer Bridge', category: 'Urgency', tier: 'pro', angle: 'Urgency', template: 'Want the {topic} template so you can {payoff}? Watch these 3 steps first.', note: 'Deliver real value before the CTA.' }
       ];
 
       // =========================================================================
@@ -1266,16 +1315,16 @@
         { id: 'a10', num: 10, title: 'Slide-2 Cliffhanger Cut', category: 'Carousel', tier: 'free', angle: 'Curiosity', template: 'Most {viewer} fail {topic} because of slide 2—swipe to see the fix.', note: 'Leaves incomplete syntax on slide 1.' },
         { id: 'a11', num: 11, title: 'Real-Time Red-Pen Edit', category: 'Visual Interrupt', tier: 'free', angle: 'Proof', template: 'Watch me cut 14 wasted words out of a {topic} hook live.', note: 'Screen record striking through filler words.' },
         { id: 'a12', num: 12, title: 'Quiet Authority Whisper', category: 'Delivery', tier: 'free', angle: 'Contrarian', template: 'Lower your volume on {topic} when every other creator in the feed is yelling.', note: 'Vocal contrast stops scroll fatigue.' },
-        { id: 'a13', num: 13, title: 'Pro: Synthetic Viewer Objection', category: 'AI Workflow', tier: 'pro', angle: 'Contrarian', template: 'Yes, {topic} still works even if {viewer} only have 20 minutes a week.', note: 'Pre-empts the top objection right in line 1.' },
-        { id: 'a14', num: 14, title: 'Pro: Multi-Angle Matrix Test', category: 'Retention', tier: 'pro', angle: 'Proof', template: 'Run the same {topic} clip with 3 openers: fear of {pain}, curiosity, and blueprint.', note: 'Isolates hook performance from body quality.' },
-        { id: 'a15', num: 15, title: 'Pro: Sensory Verb Upgrade', category: 'Copycraft', tier: 'pro', angle: 'Curiosity', template: 'Swap "improve {topic}" for "strip the dead weight out of {topic}".', note: 'Concrete physical verbs stick faster.' },
-        { id: 'a16', num: 16, title: 'Pro: 0.4s Beat-Drop Cut', category: 'Editing', tier: 'pro', angle: 'Urgency', template: 'Hold silence for 0.4s right after naming {pain}, then drop the {topic} fix.', note: 'Micro-silence creates cognitive alertness.' },
-        { id: 'a17', num: 17, title: 'Pro: Progressive Disclosure Stack', category: 'Education', tier: 'pro', angle: 'Story', template: 'Layer 1 fixes {pain}; Layer 3 is how {viewer} permanently {payoff}.', note: 'Builds momentum across multi-part series.' },
-        { id: 'a18', num: 18, title: 'Pro: Artifact-First Frame 0', category: 'Visual Interrupt', tier: 'pro', angle: 'Proof', template: 'Show the completed {topic} scorecard on screen before speaking a word.', note: 'Visual proof buys 8 extra seconds of attention.' },
-        { id: 'a19', num: 19, title: 'Pro: Negative-Space Minimal Cover', category: 'Carousel', tier: 'pro', angle: 'Contrarian', template: 'One bold sentence on {topic} with 50% clean whitespace beats busy templates.', note: 'High legibility on small mobile screens.' },
-        { id: 'a20', num: 20, title: 'Pro: Cohort-Specific Mirror', category: 'Psychology', tier: 'pro', angle: 'Story', template: 'If you are a {viewer} quietly stuck on {pain}, read this twice.', note: 'Precision targeting drives high-intent saves.' },
-        { id: 'a21', num: 21, title: 'Pro: Reverse-Chronology Case Study', category: 'Story', tier: 'pro', angle: 'Story', template: 'Day 30: we fixed {pain}. Here is the exact {topic} change from Day 1.', note: 'Leads with outcome before chronological setup.' },
-        { id: 'a22', num: 22, title: 'Pro: Second-Screen Mute Proof', category: 'Retention', tier: 'pro', angle: 'Proof', template: 'Test your {topic} opener muted—if the on-screen text still hooks, publish it.', note: 'Captures silent office and transit scrollers.' },
+        { id: 'a13', num: 13, title: 'Biz: Synthetic Viewer Objection', category: 'AI Workflow', tier: 'business', angle: 'Contrarian', template: 'Yes, {topic} still works even if {viewer} only have 20 minutes a week.', note: 'Pre-empts the top objection right in line 1.' },
+        { id: 'a14', num: 14, title: 'Biz: Multi-Angle Matrix Test', category: 'Retention', tier: 'business', angle: 'Proof', template: 'Run the same {topic} clip with 3 openers: fear of {pain}, curiosity, and blueprint.', note: 'Isolates hook performance from body quality.' },
+        { id: 'a15', num: 15, title: 'Biz: Sensory Verb Upgrade', category: 'Copycraft', tier: 'business', angle: 'Curiosity', template: 'Swap "improve {topic}" for "strip the dead weight out of {topic}".', note: 'Concrete physical verbs stick faster.' },
+        { id: 'a16', num: 16, title: 'Biz: 0.4s Beat-Drop Cut', category: 'Editing', tier: 'business', angle: 'Urgency', template: 'Hold silence for 0.4s right after naming {pain}, then drop the {topic} fix.', note: 'Micro-silence creates cognitive alertness.' },
+        { id: 'a17', num: 17, title: 'Biz: Progressive Disclosure Stack', category: 'Education', tier: 'business', angle: 'Story', template: 'Layer 1 fixes {pain}; Layer 3 is how {viewer} permanently {payoff}.', note: 'Builds momentum across multi-part series.' },
+        { id: 'a18', num: 18, title: 'Biz: Artifact-First Frame 0', category: 'Visual Interrupt', tier: 'business', angle: 'Proof', template: 'Show the completed {topic} scorecard on screen before speaking a word.', note: 'Visual proof buys 8 extra seconds of attention.' },
+        { id: 'a19', num: 19, title: 'Biz: Negative-Space Minimal Cover', category: 'Carousel', tier: 'business', angle: 'Contrarian', template: 'One bold sentence on {topic} with 50% clean whitespace beats busy templates.', note: 'High legibility on small mobile screens.' },
+        { id: 'a20', num: 20, title: 'Biz: Cohort-Specific Mirror', category: 'Psychology', tier: 'business', angle: 'Story', template: 'If you are a {viewer} quietly stuck on {pain}, read this twice.', note: 'Precision targeting drives high-intent saves.' },
+        { id: 'a21', num: 21, title: 'Biz: Reverse-Chronology Case Study', category: 'Story', tier: 'business', angle: 'Story', template: 'Day 30: we fixed {pain}. Here is the exact {topic} change from Day 1.', note: 'Leads with outcome before chronological setup.' },
+        { id: 'a22', num: 22, title: 'Biz: Second-Screen Mute Proof', category: 'Retention', tier: 'business', angle: 'Proof', template: 'Test your {topic} opener muted—if the on-screen text still hooks, publish it.', note: 'Captures silent office and transit scrollers.' },
         { id: 'a23', num: 23, title: 'Biz: Retainer Sprint Hook Matrix', category: 'Agency Workflow', tier: 'business', angle: 'Proof', template: 'Generate 5 client-approved {topic} openers per angle before filming day.', note: 'Standardizes agency batch production.' },
         { id: 'a24', num: 24, title: 'Biz: Funnel-Stage Hook Router', category: 'Agency Workflow', tier: 'business', angle: 'Urgency', template: 'Top-of-funnel hits {pain}; bottom-of-funnel proves how {viewer} {payoff}.', note: 'Maps hooks directly to buyer awareness.' },
         { id: 'a25', num: 25, title: 'Biz: Competitor Gap Inversion', category: 'Strategy', tier: 'business', angle: 'Contrarian', template: 'Every competitor explains {topic} theory—open with the live 1-click teardown.', note: 'Differentiates crowded B2B niches.' },
@@ -1305,16 +1354,16 @@
         { id: 'e10', num: 10, title: 'Zero-Logo Intro Rule', category: 'Guardrail', tier: 'free', angle: 'Contrarian', template: 'Never open a short or YouTube video with an animated logo sting.', note: 'Logos at 0:00 spike immediate abandonment.' },
         { id: 'e11', num: 11, title: 'Downward Inflection Finish', category: 'Delivery', tier: 'free', angle: 'Proof', template: 'End declarative {topic} hooks on a grounded downward tone.', note: 'Sounds assured rather than hesitant.' },
         { id: 'e12', num: 12, title: 'Single-Idea Discipline', category: 'Guardrail', tier: 'free', angle: 'Curiosity', template: 'Promise one clear win ({payoff})—cut the second subtopic for another post.', note: 'Clarity beats cramming.' },
-        { id: 'e13', num: 13, title: 'Pro: B-Roll Delay Bridge', category: 'B-Roll', tier: 'pro', angle: 'Story', template: 'Hold A-cam eye contact for the 3-second hook, then cut to B-roll at 0:04.', note: 'Builds human connection first.' },
-        { id: 'e14', num: 14, title: 'Pro: 150% Cursor Zoom Open', category: 'B-Roll', tier: 'pro', angle: 'Proof', template: 'Start zoomed 150% on the exact {topic} setting you are fixing.', note: 'Zero wasted orientation time.' },
-        { id: 'e15', num: 15, title: 'Pro: Binary Comment Seed', category: 'Engagement', tier: 'pro', angle: 'Curiosity', template: 'End captions with an A-or-B question so {viewer} reply in 2 seconds.', note: 'Low-friction prompts lift comment count.' },
-        { id: 'e16', num: 16, title: 'Pro: Sound-Off Clarity Gate', category: 'Guardrail', tier: 'pro', angle: 'Proof', template: 'Mute your export and verify a stranger still grasps {topic} in 3 seconds.', note: 'Essential for silent mobile feeds.' },
-        { id: 'e17', num: 17, title: 'Pro: Breath-Gap Compression', category: 'Editing', tier: 'pro', angle: 'Urgency', template: 'Trim silence gaps over 180ms inside the first 8 seconds only.', note: 'Keeps momentum snappy without sounding robotic.' },
-        { id: 'e18', num: 18, title: 'Pro: Batch 3 Hooks Per Script', category: 'Workflow', tier: 'pro', angle: 'Proof', template: 'Record 3 alternate {topic} openers back-to-back while lighting is set.', note: 'Cheap insurance for A/B testing.' },
-        { id: 'e19', num: 19, title: 'Pro: Pinned Comment Bridge', category: 'Engagement', tier: 'pro', angle: 'Urgency', template: 'Pin a 3-bullet recap in comments linking to your {topic} checklist.', note: 'Captures readers who check comments early.' },
-        { id: 'e20', num: 20, title: 'Pro: Color-Coded Series Covers', category: 'Branding', tier: 'pro', angle: 'Story', template: 'Keep one consistent cover palette for your {topic} series.', note: 'Creates an instantly scannable profile grid.' },
-        { id: 'e21', num: 21, title: 'Pro: Proof-Before-Pitch Ratio', category: 'Guardrail', tier: 'pro', angle: 'Proof', template: 'Deliver 80% standalone {topic} value before mentioning your offer.', note: 'Builds goodwill that converts naturally.' },
-        { id: 'e22', num: 22, title: 'Pro: Uncluttered Shoulder Frame', category: 'B-Roll', tier: 'pro', angle: 'Story', template: 'Clear bright clutter behind your head so text overlays stay crisp.', note: 'Clean contrast boosts read speed.' },
+        { id: 'e13', num: 13, title: 'Biz: B-Roll Delay Bridge', category: 'B-Roll', tier: 'business', angle: 'Story', template: 'Hold A-cam eye contact for the 3-second hook, then cut to B-roll at 0:04.', note: 'Builds human connection first.' },
+        { id: 'e14', num: 14, title: 'Biz: 150% Cursor Zoom Open', category: 'B-Roll', tier: 'business', angle: 'Proof', template: 'Start zoomed 150% on the exact {topic} setting you are fixing.', note: 'Zero wasted orientation time.' },
+        { id: 'e15', num: 15, title: 'Biz: Binary Comment Seed', category: 'Engagement', tier: 'business', angle: 'Curiosity', template: 'End captions with an A-or-B question so {viewer} reply in 2 seconds.', note: 'Low-friction prompts lift comment count.' },
+        { id: 'e16', num: 16, title: 'Biz: Sound-Off Clarity Gate', category: 'Guardrail', tier: 'business', angle: 'Proof', template: 'Mute your export and verify a stranger still grasps {topic} in 3 seconds.', note: 'Essential for silent mobile feeds.' },
+        { id: 'e17', num: 17, title: 'Biz: Breath-Gap Compression', category: 'Editing', tier: 'business', angle: 'Urgency', template: 'Trim silence gaps over 180ms inside the first 8 seconds only.', note: 'Keeps momentum snappy without sounding robotic.' },
+        { id: 'e18', num: 18, title: 'Biz: Batch 3 Hooks Per Script', category: 'Workflow', tier: 'business', angle: 'Proof', template: 'Record 3 alternate {topic} openers back-to-back while lighting is set.', note: 'Cheap insurance for A/B testing.' },
+        { id: 'e19', num: 19, title: 'Biz: Pinned Comment Bridge', category: 'Engagement', tier: 'business', angle: 'Urgency', template: 'Pin a 3-bullet recap in comments linking to your {topic} checklist.', note: 'Captures readers who check comments early.' },
+        { id: 'e20', num: 20, title: 'Biz: Color-Coded Series Covers', category: 'Branding', tier: 'business', angle: 'Story', template: 'Keep one consistent cover palette for your {topic} series.', note: 'Creates an instantly scannable profile grid.' },
+        { id: 'e21', num: 21, title: 'Biz: Proof-Before-Pitch Ratio', category: 'Guardrail', tier: 'business', angle: 'Proof', template: 'Deliver 80% standalone {topic} value before mentioning your offer.', note: 'Builds goodwill that converts naturally.' },
+        { id: 'e22', num: 22, title: 'Biz: Uncluttered Shoulder Frame', category: 'B-Roll', tier: 'business', angle: 'Story', template: 'Clear bright clutter behind your head so text overlays stay crisp.', note: 'Clean contrast boosts read speed.' },
         { id: 'e23', num: 23, title: 'Biz: Client Claim Compliance Check', category: 'Guardrail', tier: 'business', angle: 'Proof', template: 'Verify every numeric {payoff} claim has a real screenshot or context.', note: 'Protects brand reputation and ad compliance.' },
         { id: 'e24', num: 24, title: 'Biz: Safe-Zone Overlay Margin', category: 'On-Screen Text', tier: 'business', angle: 'Proof', template: 'Keep text inside center 70% safe zone away from Reels/TikTok UI buttons.', note: 'Prevents captions from overlapping interface icons.' },
         { id: 'e25', num: 25, title: 'Biz: Multi-Language Hook Check', category: 'Localization', tier: 'business', angle: 'Curiosity', template: 'Avoid idioms that break when translated for global {viewer}.', note: 'Expands international organic reach.' },
@@ -1354,56 +1403,56 @@
         { id: 'u20', num: 20, title: 'Pro: Comment-Request Fulfillment', category: 'Series', tier: 'pro', angle: 'Curiosity', template: 'You asked how to solve {pain}—here is my exact {topic} workflow.', note: 'Reply-to-comment video hook.' },
         { id: 'u21', num: 21, title: 'Pro: 5-Slide Mini-Playbook', category: 'Modular', tier: 'pro', angle: 'Proof', template: 'Save this 5-slide {topic} playbook built for {viewer}.', note: 'Structured educational carousel opener.' },
         { id: 'u22', num: 22, title: 'Pro: Mid-Week Reset Hook', category: 'Series', tier: 'pro', angle: 'Urgency', template: 'Behind on content this week? Use this {topic} shortcut to {payoff}.', note: 'Timed for Wednesday creator slump.' },
-        { id: 'u23', num: 23, title: 'Biz: Agency Pitch Teardown', category: 'Agency', tier: 'business', angle: 'Proof', template: 'Before pitching your next client, audit their {topic} for {pain}.', note: 'Turns cold outreach into warm value.' },
-        { id: 'u24', num: 24, title: 'Biz: White-Label SOP Template', category: 'Agency', tier: 'business', angle: 'Proof', template: 'Use this repeatable {topic} brief across every creator on your roster.', note: 'Scales consistent hook output.' },
-        { id: 'u25', num: 25, title: 'Biz: SaaS Onboarding Micro-Video', category: 'B2B', tier: 'business', angle: 'Urgency', template: 'New users stuck on {pain}? Watch this 30-second {topic} walkthrough.', note: 'Reduces early product churn.' },
-        { id: 'u26', num: 26, title: 'Biz: Founder-Led LinkedIn Opener', category: 'B2B', tier: 'business', angle: 'Story', template: 'One lesson from fixing {pain} for 15 {viewer} teams this quarter.', note: 'Credible B2B narrative opener.' },
-        { id: 'u27', num: 27, title: 'Biz: High-Ticket Discovery Seed', category: 'Agency', tier: 'business', angle: 'Urgency', template: 'If {pain} is costing you leads, start with this {topic} audit.', note: 'Qualifies inbound leads cleanly.' },
-        { id: 'u28', num: 28, title: 'Biz: Webinar / Workshop Opener', category: 'B2B', tier: 'business', angle: 'Curiosity', template: 'In the next 3 minutes, see how {viewer} use {topic} to {payoff}.', note: 'Sets crisp expectation at event start.' },
-        { id: 'u29', num: 29, title: 'Biz: E-Commerce Product Hook', category: 'Commerce', tier: 'business', angle: 'Proof', template: 'Tired of {pain}? Watch how {topic} solves it in one pass.', note: 'Fast physical-product demo opener.' },
-        { id: 'u30', num: 30, title: 'Biz: Newsletter Lead Magnet Hook', category: 'Conversion', tier: 'business', angle: 'Urgency', template: 'Grab our free {topic} swipe file so {viewer} never face {pain}.', note: 'Boosts subscriber opt-in rate.' },
-        { id: 'u31', num: 31, title: 'Biz: Retainer Renewal Proof', category: 'Agency', tier: 'business', angle: 'Proof', template: 'How 90 days of structured {topic} hooks helped {viewer} {payoff}.', note: 'Great for QBR decks and case studies.' },
-        { id: 'u32', num: 32, title: 'Biz: Podcast Clip Cold Open', category: 'Media', tier: 'business', angle: 'Contrarian', template: 'Most guests dodge {pain}—here is our honest take on {topic}.', note: 'Selects highest-tension 30s clip.' },
-        { id: 'u33', num: 33, title: 'Biz: Custom Campaign Finale', category: 'Agency', tier: 'business', angle: 'Story', template: 'Everything we learned testing 33 {topic} hooks so you can {payoff}.', note: 'Wrap-up synthesis post for launch end.' }
+        { id: 'u23', num: 23, title: 'Pro: Agency Pitch Teardown', category: 'Agency', tier: 'pro', angle: 'Proof', template: 'Before pitching your next client, audit their {topic} for {pain}.', note: 'Turns cold outreach into warm value.' },
+        { id: 'u24', num: 24, title: 'Pro: White-Label SOP Template', category: 'Agency', tier: 'pro', angle: 'Proof', template: 'Use this repeatable {topic} brief across every creator on your roster.', note: 'Scales consistent hook output.' },
+        { id: 'u25', num: 25, title: 'Pro: SaaS Onboarding Micro-Video', category: 'B2B', tier: 'pro', angle: 'Urgency', template: 'New users stuck on {pain}? Watch this 30-second {topic} walkthrough.', note: 'Reduces early product churn.' },
+        { id: 'u26', num: 26, title: 'Pro: Founder-Led LinkedIn Opener', category: 'B2B', tier: 'pro', angle: 'Story', template: 'One lesson from fixing {pain} for 15 {viewer} teams this quarter.', note: 'Credible B2B narrative opener.' },
+        { id: 'u27', num: 27, title: 'Pro: High-Ticket Discovery Seed', category: 'Agency', tier: 'pro', angle: 'Urgency', template: 'If {pain} is costing you leads, start with this {topic} audit.', note: 'Qualifies inbound leads cleanly.' },
+        { id: 'u28', num: 28, title: 'Pro: Webinar / Workshop Opener', category: 'B2B', tier: 'pro', angle: 'Curiosity', template: 'In the next 3 minutes, see how {viewer} use {topic} to {payoff}.', note: 'Sets crisp expectation at event start.' },
+        { id: 'u29', num: 29, title: 'Pro: E-Commerce Product Hook', category: 'Commerce', tier: 'pro', angle: 'Proof', template: 'Tired of {pain}? Watch how {topic} solves it in one pass.', note: 'Fast physical-product demo opener.' },
+        { id: 'u30', num: 30, title: 'Pro: Newsletter Lead Magnet Hook', category: 'Conversion', tier: 'pro', angle: 'Urgency', template: 'Grab our free {topic} swipe file so {viewer} never face {pain}.', note: 'Boosts subscriber opt-in rate.' },
+        { id: 'u31', num: 31, title: 'Pro: Retainer Renewal Proof', category: 'Agency', tier: 'pro', angle: 'Proof', template: 'How 90 days of structured {topic} hooks helped {viewer} {payoff}.', note: 'Great for QBR decks and case studies.' },
+        { id: 'u32', num: 32, title: 'Pro: Podcast Clip Cold Open', category: 'Media', tier: 'pro', angle: 'Contrarian', template: 'Most guests dodge {pain}—here is our honest take on {topic}.', note: 'Selects highest-tension 30s clip.' },
+        { id: 'u33', num: 33, title: 'Pro: Custom Campaign Finale', category: 'Agency', tier: 'pro', angle: 'Story', template: 'Everything we learned testing 33 {topic} hooks so you can {payoff}.', note: 'Wrap-up synthesis post for launch end.' }
       ];
 
       // =========================================================================
       // 5. 33x DESK PETS & COMPANION PROMPTS (MOCHI & SESAME — All 33 items)
       // =========================================================================
       var PETS_33 = [
-        { id: 'p01', num: 1, title: 'Mochi: 3-Second Breath Check', category: 'Pacing', mood: 'Focused', pet: 'Mochi', template: 'Mochi tapped your script: cut 3 filler words so your opener lands under 3.0 seconds.', note: 'Click Tighten & Refresh Hook to trim fluff.' },
-        { id: 'p02', num: 2, title: 'Sesame: Blank-Page Unblocker', category: 'Unblocker', mood: 'Playful', pet: 'Sesame', template: 'Sesame nudged a sticky note over: write the ugliest 1-line draft first, then polish.', note: 'Perfectionism stalls more videos than bad lighting.' },
-        { id: 'p03', num: 3, title: 'Mochi: Streak Celebration (Day 1)', category: 'Streak', mood: 'Cheering', pet: 'Mochi', template: 'Mochi is doing a happy tail wag—your first hook pack is ready to record!', note: 'Save it to your Vault before closing.' },
-        { id: 'p04', num: 4, title: 'Sesame: Contrarian Flip Dare', category: 'Creative Nudge', mood: 'Curious', pet: 'Sesame', template: 'Sesame tilted her head: what if you argued the exact opposite of your first draft?', note: 'Try switching angle to Contrarian.' },
-        { id: 'p05', num: 5, title: 'Mochi: Speak-Out-Loud Reminder', category: 'Pacing', mood: 'Focused', pet: 'Mochi', template: 'Mochi says read your hook out loud once—if you run out of breath, shorten it.', note: 'Aim for 9–13 words.' },
-        { id: 'p06', num: 6, title: 'Sesame: Visual Prop Idea', category: 'Creative Nudge', mood: 'Playful', pet: 'Sesame', template: 'Sesame brought a coffee mug: hold a real desk object in frame 1 to break the scroll.', note: 'Physical props beat static talking heads.' },
-        { id: 'p07', num: 7, title: 'Mochi: Hydration & Posture Pause', category: 'Wellness', mood: 'Calm', pet: 'Mochi', template: 'Mochi curled up by your keyboard: take a sip of water before your next 3 takes.', note: 'Relaxed shoulders sound better on mic.' },
-        { id: 'p08', num: 8, title: 'Sesame: Number Specificity Check', category: 'Pacing', mood: 'Focused', pet: 'Sesame', template: 'Sesame spotted a vague word—swap "fast" for "in 4 minutes" or "3 steps".', note: 'Specific numbers earn higher trust.' },
-        { id: 'p09', num: 9, title: 'Mochi: Vault Milestone (5 Saved)', category: 'Streak', mood: 'Cheering', pet: 'Mochi', template: 'Mochi stacked 5 treats: you have a full week of openers banked in your Vault!', note: 'Batch filming is 2x easier now.' },
-        { id: 'p10', num: 10, title: 'Sesame: Audience Spotlight', category: 'Creative Nudge', mood: 'Curious', pet: 'Sesame', template: 'Sesame asks: would your target viewer recognize themselves in the first 4 words?', note: 'Sharpen Target Viewer field for higher click-through.' },
-        { id: 'p11', num: 11, title: 'Mochi: Mute-Test Gatekeeper', category: 'Pacing', mood: 'Focused', pet: 'Mochi', template: 'Mochi put on tiny headphones (unplugged): does your Visual Text explain the hook on mute?', note: 'Keep on-screen text under 6 words.' },
-        { id: 'p12', num: 12, title: 'Sesame: A/B Twin Maker', category: 'Creative Nudge', mood: 'Playful', pet: 'Sesame', template: 'Sesame says film two 4-second intros for the same clip—let the feed pick the winner.', note: 'Check the A/B Test Pack tab.' },
-        { id: 'p13', num: 13, title: 'Mochi: Zero-Greeting Rule', category: 'Pacing', mood: 'Focused', pet: 'Mochi', template: 'Mochi hid your "Hey guys, welcome back" card—start directly with the tension.', note: 'Save greetings for second 20.' },
-        { id: 'p14', num: 14, title: 'Sesame: Cozy Lo-Fi Sprint', category: 'Wellness', mood: 'Calm', pet: 'Sesame', template: 'Sesame is napping softly—set a 15-minute timer and draft 5 hooks with zero distractions.', note: 'Short sprints beat marathon editing.' },
-        { id: 'p15', num: 15, title: 'Mochi: Curiosity Loop Checker', category: 'Creative Nudge', mood: 'Curious', pet: 'Mochi', template: 'Mochi pawed at the screen: did you give away the answer in line 1? Leave a gap!', note: 'Tease the shift; deliver the step in second 5.' },
-        { id: 'p16', num: 16, title: 'Sesame: Comment Seed Reminder', category: 'Unblocker', mood: 'Playful', pet: 'Sesame', template: 'Sesame suggests adding a quick A-or-B question in your pinned comment.', note: 'Open the Reply & Pin Triggers tab.' },
-        { id: 'p17', num: 17, title: 'Mochi: Morning Batch Energy', category: 'Streak', mood: 'Cheering', pet: 'Mochi', template: 'Mochi is wide awake! Knock out 3 short-form hooks before checking notifications.', note: 'Create before consuming.' },
-        { id: 'p18', num: 18, title: 'Sesame: Gentle Anti-Burnout Note', category: 'Wellness', mood: 'Calm', pet: 'Sesame', template: 'Sesame purrs quietly: 3 thoughtful posts a week outperform 7 rushed ones.', note: 'Quality hooks compound longer.' },
-        { id: 'p19', num: 19, title: 'Mochi: Thumbnail Sync Sniff', category: 'Pacing', mood: 'Curious', pet: 'Mochi', template: 'Mochi checked your YouTube mode: make sure your first spoken noun matches your title.', note: 'Prevents early viewer confusion.' },
-        { id: 'p20', num: 20, title: 'Sesame: JSON Backup Nudge', category: 'Streak', mood: 'Focused', pet: 'Sesame', template: 'Sesame tucked your notes safely away—remember to export a JSON preset after big sessions.', note: 'Portable backups protect your best hooks.' },
-        { id: 'p21', num: 21, title: 'Mochi: Story Hook Spark', category: 'Unblocker', mood: 'Curious', pet: 'Mochi', template: 'Stuck? Mochi says start with "Yesterday I noticed..." and name one tiny real moment.', note: 'Micro-stories feel human immediately.' },
-        { id: 'p22', num: 22, title: 'Sesame: Carousel Swipe Nudge', category: 'Creative Nudge', mood: 'Playful', pet: 'Sesame', template: 'Sesame swiped the screen: leave slide 1 crisp so slide 2 delivers the "aha" reveal.', note: 'Less text on cover = higher swipe rate.' },
-        { id: 'p23', num: 23, title: 'Mochi: Payoff Clarity Test', category: 'Pacing', mood: 'Focused', pet: 'Mochi', template: 'Mochi asks: can a 10-year-old understand what your viewer gets by watching?', note: 'Simple language converts widest.' },
-        { id: 'p24', num: 24, title: 'Sesame: Offer Value First', category: 'Creative Nudge', mood: 'Calm', pet: 'Sesame', template: 'Sesame says give one genuinely useful checklist step before dropping your DM keyword.', note: 'Earn the reply first.' },
-        { id: 'p25', num: 25, title: 'Mochi: Evening Wrap-Up', category: 'Wellness', mood: 'Calm', pet: 'Mochi', template: 'Mochi is stretching out: pick tomorrow’s #1 hook now so filming starts effortless.', note: 'Pre-decided openers eliminate morning friction.' },
-        { id: 'p26', num: 26, title: 'Sesame: Pattern Interrupt Spin', category: 'Unblocker', mood: 'Playful', pet: 'Sesame', template: 'Sesame did a little hop—try filming your first 3 seconds from a side angle or overhead.', note: 'Fresh framing resets viewer eyes.' },
-        { id: 'p27', num: 27, title: 'Mochi: 10-Hook Vault Celebration', category: 'Streak', mood: 'Cheering', pet: 'Mochi', template: 'Mochi brought a gold star: 10+ hooks saved means zero blank-screen panic this month.', note: 'Keep stacking winners.' },
-        { id: 'p28', num: 28, title: 'Sesame: Tone Alignment Check', category: 'Pacing', mood: 'Focused', pet: 'Sesame', template: 'Sesame noticed: match your facial expression to your hook angle (calm for proof, sharp for urgency).', note: 'Visual tone must match copy tone.' },
-        { id: 'p29', num: 29, title: 'Mochi: Cut the Second Topic', category: 'Pacing', mood: 'Focused', pet: 'Mochi', template: 'Mochi sat on the extra bullet point: save your second idea for tomorrow’s reel.', note: 'One hook, one promise.' },
-        { id: 'p30', num: 30, title: 'Sesame: Taglish Warmth Check', category: 'Creative Nudge', mood: 'Playful', pet: 'Sesame', template: 'Sesame says write the way you actually talk to a friend over coffee.', note: 'Conversational phrasing wins comments.' },
-        { id: 'p31', num: 31, title: 'Mochi: DM Outreach Courage', category: 'Unblocker', mood: 'Cheering', pet: 'Mochi', template: 'Mochi nudges your mouse: send one helpful DM opener from the Caption tab today.', note: 'Warm value opens real conversations.' },
-        { id: 'p32', num: 32, title: 'Sesame: Proof Screenshot Hunt', category: 'Creative Nudge', mood: 'Curious', pet: 'Sesame', template: 'Sesame asks: do you have one real before/after screenshot to flash at second 2?', note: 'Receipts elevate retention.' },
-        { id: 'p33', num: 33, title: 'Mochi & Sesame: Studio Ready!', category: 'Streak', mood: 'Cheering', pet: 'Mochi & Sesame', template: 'Both desk companions are cheering—lights on, hook locked, hit record whenever you are ready!', note: 'Consistency beats overthinking.' }
+        { id: 'p01', num: 1, title: 'Mochi: 3-Second Breath Check', category: 'Pacing', mood: 'Focused', tier: 'free', pet: 'Mochi', template: 'Mochi tapped your script: cut 3 filler words so your opener lands under 3.0 seconds.', note: 'Click Tighten & Refresh Hook to trim fluff.' },
+        { id: 'p02', num: 2, title: 'Sesame: Blank-Page Unblocker', category: 'Unblocker', mood: 'Playful', tier: 'free', pet: 'Sesame', template: 'Sesame nudged a sticky note over: write the ugliest 1-line draft first, then polish.', note: 'Perfectionism stalls more videos than bad lighting.' },
+        { id: 'p03', num: 3, title: 'Mochi: Streak Celebration (Day 1)', category: 'Streak', mood: 'Cheering', tier: 'free', pet: 'Mochi', template: 'Mochi is doing a happy tail wag—your first hook pack is ready to record!', note: 'Save it to your Vault before closing.' },
+        { id: 'p04', num: 4, title: 'Sesame: Contrarian Flip Dare', category: 'Creative Nudge', mood: 'Curious', tier: 'free', pet: 'Sesame', template: 'Sesame tilted her head: what if you argued the exact opposite of your first draft?', note: 'Try switching angle to Contrarian.' },
+        { id: 'p05', num: 5, title: 'Mochi: Speak-Out-Loud Reminder', category: 'Pacing', mood: 'Focused', tier: 'free', pet: 'Mochi', template: 'Mochi says read your hook out loud once—if you run out of breath, shorten it.', note: 'Aim for 9–13 words.' },
+        { id: 'p06', num: 6, title: 'Sesame: Visual Prop Idea', category: 'Creative Nudge', mood: 'Playful', tier: 'free', pet: 'Sesame', template: 'Sesame brought a coffee mug: hold a real desk object in frame 1 to break the scroll.', note: 'Physical props beat static talking heads.' },
+        { id: 'p07', num: 7, title: 'Mochi: Hydration & Posture Pause', category: 'Wellness', mood: 'Calm', tier: 'free', pet: 'Mochi', template: 'Mochi curled up by your keyboard: take a sip of water before your next 3 takes.', note: 'Relaxed shoulders sound better on mic.' },
+        { id: 'p08', num: 8, title: 'Sesame: Number Specificity Check', category: 'Pacing', mood: 'Focused', tier: 'free', pet: 'Sesame', template: 'Sesame spotted a vague word—swap "fast" for "in 4 minutes" or "3 steps".', note: 'Specific numbers earn higher trust.' },
+        { id: 'p09', num: 9, title: 'Mochi: Vault Milestone (5 Saved)', category: 'Streak', mood: 'Cheering', tier: 'free', pet: 'Mochi', template: 'Mochi stacked 5 treats: you have a full week of openers banked in your Vault!', note: 'Batch filming is 2x easier now.' },
+        { id: 'p10', num: 10, title: 'Sesame: Audience Spotlight', category: 'Creative Nudge', mood: 'Curious', tier: 'free', pet: 'Sesame', template: 'Sesame asks: would your target viewer recognize themselves in the first 4 words?', note: 'Sharpen Target Viewer field for higher click-through.' },
+        { id: 'p11', num: 11, title: 'Mochi: Mute-Test Gatekeeper', category: 'Pacing', mood: 'Focused', tier: 'free', pet: 'Mochi', template: 'Mochi put on tiny headphones (unplugged): does your Visual Text explain the hook on mute?', note: 'Keep on-screen text under 6 words.' },
+        { id: 'p12', num: 12, title: 'Sesame: A/B Twin Maker', category: 'Creative Nudge', mood: 'Playful', tier: 'free', pet: 'Sesame', template: 'Sesame says film two 4-second intros for the same clip—let the feed pick the winner.', note: 'Check the A/B Test Pack tab.' },
+        { id: 'p13', num: 13, title: 'Mochi: Zero-Greeting Rule', category: 'Pacing', mood: 'Focused', tier: 'business', pet: 'Mochi', template: 'Mochi hid your "Hey guys, welcome back" card—start directly with the tension.', note: 'Save greetings for second 20.' },
+        { id: 'p14', num: 14, title: 'Sesame: Cozy Lo-Fi Sprint', category: 'Wellness', mood: 'Calm', tier: 'business', pet: 'Sesame', template: 'Sesame is napping softly—set a 15-minute timer and draft 5 hooks with zero distractions.', note: 'Short sprints beat marathon editing.' },
+        { id: 'p15', num: 15, title: 'Mochi: Curiosity Loop Checker', category: 'Creative Nudge', mood: 'Curious', tier: 'business', pet: 'Mochi', template: 'Mochi pawed at the screen: did you give away the answer in line 1? Leave a gap!', note: 'Tease the shift; deliver the step in second 5.' },
+        { id: 'p16', num: 16, title: 'Sesame: Comment Seed Reminder', category: 'Unblocker', mood: 'Playful', tier: 'business', pet: 'Sesame', template: 'Sesame suggests adding a quick A-or-B question in your pinned comment.', note: 'Open the Reply & Pin Triggers tab.' },
+        { id: 'p17', num: 17, title: 'Mochi: Morning Batch Energy', category: 'Streak', mood: 'Cheering', tier: 'business', pet: 'Mochi', template: 'Mochi is wide awake! Knock out 3 short-form hooks before checking notifications.', note: 'Create before consuming.' },
+        { id: 'p18', num: 18, title: 'Sesame: Gentle Anti-Burnout Note', category: 'Wellness', mood: 'Calm', tier: 'business', pet: 'Sesame', template: 'Sesame purrs quietly: 3 thoughtful posts a week outperform 7 rushed ones.', note: 'Quality hooks compound longer.' },
+        { id: 'p19', num: 19, title: 'Mochi: Thumbnail Sync Sniff', category: 'Pacing', mood: 'Curious', tier: 'business', pet: 'Mochi', template: 'Mochi checked your YouTube mode: make sure your first spoken noun matches your title.', note: 'Prevents early viewer confusion.' },
+        { id: 'p20', num: 20, title: 'Sesame: JSON Backup Nudge', category: 'Streak', mood: 'Focused', tier: 'business', pet: 'Sesame', template: 'Sesame tucked your notes safely away—remember to export a JSON preset after big sessions.', note: 'Portable backups protect your best hooks.' },
+        { id: 'p21', num: 21, title: 'Mochi: Story Hook Spark', category: 'Unblocker', mood: 'Curious', tier: 'business', pet: 'Mochi', template: 'Stuck? Mochi says start with "Yesterday I noticed..." and name one tiny real moment.', note: 'Micro-stories feel human immediately.' },
+        { id: 'p22', num: 22, title: 'Sesame: Carousel Swipe Nudge', category: 'Creative Nudge', mood: 'Playful', tier: 'business', pet: 'Sesame', template: 'Sesame swiped the screen: leave slide 1 crisp so slide 2 delivers the "aha" reveal.', note: 'Less text on cover = higher swipe rate.' },
+        { id: 'p23', num: 23, title: 'Mochi: Payoff Clarity Test', category: 'Pacing', mood: 'Focused', tier: 'business', pet: 'Mochi', template: 'Mochi asks: can a 10-year-old understand what your viewer gets by watching?', note: 'Simple language converts widest.' },
+        { id: 'p24', num: 24, title: 'Sesame: Offer Value First', category: 'Creative Nudge', mood: 'Calm', tier: 'business', pet: 'Sesame', template: 'Sesame says give one genuinely useful checklist step before dropping your DM keyword.', note: 'Earn the reply first.' },
+        { id: 'p25', num: 25, title: 'Mochi: Evening Wrap-Up', category: 'Wellness', mood: 'Calm', tier: 'business', pet: 'Mochi', template: 'Mochi is stretching out: pick tomorrow’s #1 hook now so filming starts effortless.', note: 'Pre-decided openers eliminate morning friction.' },
+        { id: 'p26', num: 26, title: 'Sesame: Pattern Interrupt Spin', category: 'Unblocker', mood: 'Playful', tier: 'business', pet: 'Sesame', template: 'Sesame did a little hop—try filming your first 3 seconds from a side angle or overhead.', note: 'Fresh framing resets viewer eyes.' },
+        { id: 'p27', num: 27, title: 'Mochi: 10-Hook Vault Celebration', category: 'Streak', mood: 'Cheering', tier: 'business', pet: 'Mochi', template: 'Mochi brought a gold star: 10+ hooks saved means zero blank-screen panic this month.', note: 'Keep stacking winners.' },
+        { id: 'p28', num: 28, title: 'Sesame: Tone Alignment Check', category: 'Pacing', mood: 'Focused', tier: 'business', pet: 'Sesame', template: 'Sesame noticed: match your facial expression to your hook angle (calm for proof, sharp for urgency).', note: 'Visual tone must match copy tone.' },
+        { id: 'p29', num: 29, title: 'Mochi: Cut the Second Topic', category: 'Pacing', mood: 'Focused', tier: 'business', pet: 'Mochi', template: 'Mochi sat on the extra bullet point: save your second idea for tomorrow’s reel.', note: 'One hook, one promise.' },
+        { id: 'p30', num: 30, title: 'Sesame: Taglish Warmth Check', category: 'Creative Nudge', mood: 'Playful', tier: 'business', pet: 'Sesame', template: 'Sesame says write the way you actually talk to a friend over coffee.', note: 'Conversational phrasing wins comments.' },
+        { id: 'p31', num: 31, title: 'Mochi: DM Outreach Courage', category: 'Unblocker', mood: 'Cheering', tier: 'business', pet: 'Mochi', template: 'Mochi nudges your mouse: send one helpful DM opener from the Caption tab today.', note: 'Warm value opens real conversations.' },
+        { id: 'p32', num: 32, title: 'Sesame: Proof Screenshot Hunt', category: 'Creative Nudge', mood: 'Curious', tier: 'business', pet: 'Sesame', template: 'Sesame asks: do you have one real before/after screenshot to flash at second 2?', note: 'Receipts elevate retention.' },
+        { id: 'p33', num: 33, title: 'Mochi & Sesame: Studio Ready!', category: 'Streak', mood: 'Cheering', tier: 'business', pet: 'Mochi & Sesame', template: 'Both desk companions are cheering—lights on, hook locked, hit record whenever you are ready!', note: 'Consistency beats overthinking.' }
       ];
 
       // =========================================================================
@@ -1424,6 +1473,7 @@
         showPets: true,
         petMood: 'All',
         petIndex: 0,
+        editingCustomId: null,
         savedHooks: [],
         customItems: DEFAULT_CUSTOM_33.slice()
       };
@@ -1501,12 +1551,36 @@
           .replace(/\{payoff\}/gi, clean(b.payoff, 'boost 3-second retention'));
       }
 
+      function applyToneModifier(text, note, tone, idx) {
+        if (tone === 'Calm') {
+          var calmText = idx === 0
+            ? 'Quietly, ' + text.charAt(0).toLowerCase() + text.slice(1)
+            : text.replace(/^Stop trying to/i, 'Step back from trying to');
+          return { text: calmText, note: note + ' [Calm: measured pace, low-key authority.]' };
+        }
+        if (tone === 'Sharp') {
+          var sharpText = text.replace(/here is the quiet /i, 'fix this ').replace(/—watch how fast/i, '—see how fast');
+          if (idx === 0 && !/^(Stop|Cut|Fix)/i.test(sharpText)) {
+            sharpText = sharpText.replace(/^Most /i, 'Too many ');
+          }
+          return { text: sharpText, note: note + ' [Sharp: crisp consonants, zero filler.]' };
+        }
+        if (tone === 'Urgent') {
+          var urgentText = idx === 0
+            ? 'Before your next post: ' + text.charAt(0).toLowerCase() + text.slice(1)
+            : text;
+          return { text: urgentText, note: note + ' [Urgent: forward lean, faster first 2s cadence.]' };
+        }
+        return { text: text, note: note };
+      }
+
       function generateVariations() {
         var b = state.builder;
         var topic = clean(b.topic, 'your core topic');
         var viewer = clean(b.viewer, 'creators');
         var pain = clean(b.pain, 'viewers scroll away too early');
         var payoff = clean(b.payoff, 'double retention');
+        var tone = b.tone || 'Balanced';
 
         var map = {
           Curiosity: [
@@ -1551,19 +1625,16 @@
           ]
         };
 
-        // Note: fix minor syntax check on Proof line 2 above safely:
-        map.Proof[1].text = 'Old ' + topic + ' vs. clean ' + topic + ': watch how fast you eliminate ' + pain + '.';
-
         var primaryList = map[b.angle] || map.Curiosity;
-        // Ensure we include a mix anchored to active angle + 1 cross-angle contrast
         return primaryList.map(function (item, idx) {
-          var wc = wordCount(item.text);
+          var toned = applyToneModifier(item.text, item.note, tone, idx);
+          var wc = wordCount(toned.text);
           var sec = (wc / 2.6).toFixed(1);
           return {
             id: 'h-' + (idx + 1),
             angle: item.angle,
-            text: item.text,
-            note: item.note,
+            text: toned.text,
+            note: toned.note,
             words: wc,
             seconds: sec
           };
@@ -1576,6 +1647,7 @@
         if (clean(b.topic, '').length >= 6) clarity += 15;
         if (clean(b.viewer, '').length >= 5) clarity += 15;
         if (clean(b.payoff, '').length >= 6) clarity += 15;
+        if (b.tone === 'Sharp' || b.tone === 'Balanced') clarity += 2;
         clarity = Math.min(98, clarity);
 
         var curiosity = 52;
@@ -1583,6 +1655,7 @@
         if (/\?|—|:/.test(leadHook.text)) curiosity += 14;
         if (b.angle === 'Curiosity' || b.angle === 'Contrarian') curiosity += 10;
         else curiosity += 6;
+        if (b.tone === 'Urgent') curiosity += 3;
         curiosity = Math.min(98, curiosity);
 
         var wc = leadHook.words;
@@ -1620,8 +1693,8 @@
         var btn = document.getElementById('tierActionBtn');
         var modalTier = document.getElementById('modalCurrentTier');
         if (state.unlockedTier === 'business') {
-          btn.textContent = 'Business Tier Active';
-          modalTier.textContent = 'Business ($59)';
+          btn.textContent = 'Business / VIP Active';
+          modalTier.textContent = 'Business / VIP ($59–$99)';
         } else if (state.unlockedTier === 'pro') {
           btn.textContent = 'Starter Pro Active';
           modalTier.textContent = 'Starter Pro ($19)';
@@ -1703,11 +1776,14 @@
         document.getElementById('inputPayoff').value = state.builder.payoff || '';
         document.getElementById('inputVisual').value = state.builder.visual || '';
         document.getElementById('inputBroll').value = state.builder.broll || '';
+        document.getElementById('inputTone').value = state.builder.tone || 'Balanced';
       }
 
       function getFilteredPets() {
-        if (state.petMood === 'All') return PETS_33;
-        return PETS_33.filter(function (p) { return p.mood === state.petMood; });
+        var accessible = PETS_33.filter(function (p) { return hasAccess(p.tier); });
+        if (state.petMood === 'All') return accessible;
+        var matched = accessible.filter(function (p) { return p.mood === state.petMood; });
+        return matched.length ? matched : accessible;
       }
 
       function renderDeskPets() {
@@ -1733,10 +1809,12 @@
 
         var list = getFilteredPets();
         var item = list[state.petIndex % list.length] || PETS_33[0];
+        var scopeLabel = state.unlockedTier === 'business' ? '33/33 Business' : '12 Free · 33 in Business';
         document.getElementById('petPromptMeta').innerHTML =
           '<span class="mono">#' + String(item.num).padStart(2, '0') + '/33</span>' +
-          '<span>·</span><span>' + item.pet + '</span>' +
-          '<span>·</span><span>' + item.mood + '</span>';
+          '<span>·</span><span>' + escapeHtml(item.pet) + '</span>' +
+          '<span>·</span><span>' + escapeHtml(item.mood) + '</span>' +
+          '<span>·</span><span>' + scopeLabel + '</span>';
         document.getElementById('petPromptText').textContent = item.template + ' (' + item.note + ')';
       }
 
@@ -2051,6 +2129,8 @@
           var tierLabel = it.tier === 'pro' ? 'Pro' : it.tier === 'business' ? 'Business' : 'Free';
           var renderedText = state.libTab === 'pets' ? it.template : fillTemplate(it.template);
 
+          var isEditing = state.libTab === 'custom' && unlocked && state.editingCustomId === it.id;
+
           card.innerHTML =
             '<div>' +
               '<div class="meta-line">' +
@@ -2059,12 +2139,44 @@
                 '<span>·</span><span>' + (unlocked ? tierLabel : 'Locked (' + tierLabel + ')') + '</span>' +
               '</div>' +
               '<h3 style="margin:0 0 6px; font-size:0.9375rem; font-weight:600;">' + escapeHtml(it.title) + '</h3>' +
-              '<p style="margin:0 0 6px; font-size:0.875rem;">' + escapeHtml(unlocked ? renderedText : it.template.slice(0, 56) + '... (Unlock ' + tierLabel + ' to insert)') + '</p>' +
+              (isEditing
+                ? '<div style="margin:6px 0 8px;"><textarea class="textarea-control" rows="3" aria-label="Edit custom template">' + escapeHtml(it.template) + '</textarea><p class="hook-note" style="margin-top:4px;">Supports {topic}, {viewer}, {pain}, {payoff}</p></div>'
+                : '<p style="margin:0 0 6px; font-size:0.875rem;">' + escapeHtml(unlocked ? renderedText : it.template.slice(0, 56) + '... (Unlock ' + tierLabel + ' to insert)') + '</p>'
+              ) +
               '<p class="hook-note">' + escapeHtml(it.note) + '</p>' +
             '</div>' +
             '<div class="lib-card-footer"></div>';
 
           var footer = card.lastElementChild;
+
+          if (isEditing) {
+            var textarea = card.querySelector('textarea');
+            var cancelEditBtn = document.createElement('button');
+            cancelEditBtn.type = 'button';
+            cancelEditBtn.className = 'btn-secondary';
+            cancelEditBtn.textContent = 'Cancel';
+            cancelEditBtn.addEventListener('click', function () {
+              state.editingCustomId = null;
+              renderLibraries();
+            });
+            var saveEditBtn = document.createElement('button');
+            saveEditBtn.type = 'button';
+            saveEditBtn.className = 'btn-primary';
+            saveEditBtn.textContent = 'Save Template';
+            saveEditBtn.addEventListener('click', function () {
+              var val = (textarea.value || '').trim();
+              if (val) {
+                it.template = val;
+                saveState();
+              }
+              state.editingCustomId = null;
+              renderLibraries();
+            });
+            footer.appendChild(cancelEditBtn);
+            footer.appendChild(saveEditBtn);
+            grid.appendChild(card);
+            return;
+          }
 
           var copyBtn = document.createElement('button');
           copyBtn.type = 'button';
@@ -2085,12 +2197,8 @@
             editBtn.className = 'btn-secondary';
             editBtn.textContent = 'Edit';
             editBtn.addEventListener('click', function () {
-              var updated = prompt('Edit custom template (supports {topic}, {viewer}, {pain}, {payoff}):', it.template);
-              if (updated && updated.trim()) {
-                it.template = updated.trim();
-                saveState();
-                renderLibraries();
-              }
+              state.editingCustomId = it.id;
+              renderLibraries();
             });
             footer.appendChild(editBtn);
           }
@@ -2308,6 +2416,12 @@
         });
       });
 
+      document.getElementById('inputTone').addEventListener('change', function (e) {
+        state.builder.tone = e.target.value;
+        saveState();
+        renderOutputsAndMeter();
+      });
+
       document.querySelectorAll('#outputTabs .seg-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           state.outputTab = btn.getAttribute('data-output');
@@ -2413,6 +2527,58 @@
         e.target.value = '';
       });
 
+      document.getElementById('downloadVipPackBtn').addEventListener('click', function () {
+        if (!hasAccess('business')) {
+          openUnlockModal('Unlock Business & VIP Preset Packs with VAULT33-BIZ.');
+          return;
+        }
+        var vipPack = {
+          app: 'HandleVault #3: 5-in-1 Hook Vault Builder',
+          pack: 'Business & VIP Partner Monthly Preset Bundle',
+          exportedAt: new Date().toISOString(),
+          theme: state.theme,
+          mode: 'offer',
+          builder: PRO_PRESETS[2].state,
+          savedHooks: [
+            {
+              id: 'vip-01',
+              mode: 'short-form',
+              angle: 'Contrarian',
+              topic: '30-hook monthly agency sprint',
+              visual: '30 hooks in 45 minutes',
+              text: 'Stop pitching random video ideas—build a 30-hook client matrix in 45 minutes.',
+              createdAt: new Date().toISOString()
+            },
+            {
+              id: 'vip-02',
+              mode: 'youtube',
+              angle: 'Proof',
+              topic: '15-second retention bridge',
+              visual: 'Cut intro drop-off by 40%',
+              text: 'Old intro vs. bridge opener: see how B2B channels keep 65% of viewers past minute one.',
+              createdAt: new Date().toISOString()
+            },
+            {
+              id: 'vip-03',
+              mode: 'offer',
+              angle: 'Urgency',
+              topic: 'lead-magnet DM keyword trigger',
+              visual: 'Reply "VAULT" for matrix',
+              text: 'Before your next launch goes live, plug this 3-line DM hook into your pinned comment.',
+              createdAt: new Date().toISOString()
+            }
+          ],
+          customItems: state.customItems
+        };
+        var blob = new Blob([JSON.stringify(vipPack, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'handlevault-vip-business-pack.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
       // Ko-fi Unlock Modal Events
       document.getElementById('tierActionBtn').addEventListener('click', function () {
         openUnlockModal('');
@@ -2431,7 +2597,7 @@
         if (code === 'HANDLEVAULT-PRO') {
           state.unlockedTier = 'pro';
           localStorage.setItem(STORAGE_UNLOCK_KEY, 'pro');
-          fb.textContent = 'Starter Pro unlocked! Pro themes, presets, and 33x playbooks are now active.';
+          fb.textContent = 'Starter Pro ($19) unlocked! Pro themes, presets, and all 33x Core & Custom libraries are now active.';
           fb.style.color = 'var(--good)';
           document.getElementById('unlockCodeInput').value = '';
           renderAll();
@@ -2441,7 +2607,7 @@
         if (code === 'VAULT33-BIZ') {
           state.unlockedTier = 'business';
           localStorage.setItem(STORAGE_UNLOCK_KEY, 'business');
-          fb.textContent = 'Business Tier unlocked! All themes, presets, and full 5x33 commercial playbooks are active.';
+          fb.textContent = 'Business / VIP ($59–$99) unlocked! All themes, VIP preset packs, and full 5x33 libraries are active.';
           fb.style.color = 'var(--good)';
           document.getElementById('unlockCodeInput').value = '';
           renderAll();
