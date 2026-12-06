@@ -1018,7 +1018,7 @@
       <div class="card" style="margin-top:20px;">
         <div class="card-header">
           <h2 class="card-title">VIP Partner &amp; Business Monthly JSON Pack</h2>
-          <span class="meta-line" style="margin:0;">Requires Tier 3 / Tier 4 (VAULT33-BIZ)</span>
+          <span class="meta-line" style="margin:0;">Requires Business or VIP Partner Tier</span>
         </div>
         <p class="page-subtitle" style="margin-bottom:14px;">Download a ready-to-import agency &amp; creator JSON preset bundle featuring multi-platform hook variations and commercial campaign templates.</p>
         <button type="button" class="btn-soft" id="downloadVipPackBtn">Download Business / VIP Preset Pack (.json)</button>
@@ -1052,7 +1052,7 @@
       <div class="tier-row">
         <div style="display:flex; justify-content:space-between; font-weight:600; font-size:0.875rem;">
           <span>Tier 2 — Starter Pro ($19)</span>
-          <span class="mono">HANDLEVAULT-PRO</span>
+          <span class="mono">Pro License Key</span>
         </div>
         <p style="margin:4px 0 0; font-size:0.8125rem; color:var(--text-muted);">
           Unlocks Pro themes (Cyber Neon Vault &amp; Sunset Editorial), extra presets, all 33x Core Hook Features, and all 33x Custom Features.
@@ -1062,7 +1062,7 @@
       <div class="tier-row">
         <div style="display:flex; justify-content:space-between; font-weight:600; font-size:0.875rem;">
           <span>Tier 3 — Business ($59)</span>
-          <span class="mono">VAULT33-BIZ</span>
+          <span class="mono">Business License Key</span>
         </div>
         <p style="margin:4px 0 0; font-size:0.8125rem; color:var(--text-muted);">
           Unlocks everything in Starter Pro plus Obsidian Gold &amp; Holographic Mint themes, all 5x33 libraries (Advance/Futuristic Angles, Extras, and Mochi &amp; Sesame prompts), and commercial/agency workflows.
@@ -1072,10 +1072,10 @@
       <div class="tier-row">
         <div style="display:flex; justify-content:space-between; font-weight:600; font-size:0.875rem;">
           <span>Tier 4 — VIP Partner ($99)</span>
-          <span class="mono">VAULT33-BIZ</span>
+          <span class="mono">VIP License Key</span>
         </div>
         <p style="margin:4px 0 0; font-size:0.8125rem; color:var(--text-muted);">
-          Full access via <span class="mono">VAULT33-BIZ</span> plus monthly custom JSON hook preset packs, priority feature requests, and priority support.
+          Full Business access plus monthly custom JSON hook preset packs, priority feature requests, and priority support.
         </p>
       </div>
 
@@ -1738,7 +1738,7 @@
           btn.textContent = (locked ? 'Locked · ' : '') + p.label;
           btn.addEventListener('click', function () {
             if (!hasAccess(p.tier)) {
-              openUnlockModal('Unlock "' + p.label + '" with ' + (p.tier === 'business' ? 'VAULT33-BIZ' : 'HANDLEVAULT-PRO') + '.');
+              openUnlockModal('Unlock "' + p.label + '" with a ' + (p.tier === 'business' ? 'Business / VIP' : 'Starter Pro') + ' key from Ko-fi.');
               return;
             }
             state.mode = p.state.mode;
@@ -2184,7 +2184,7 @@
           copyBtn.textContent = unlocked ? 'Copy' : 'Unlock';
           copyBtn.addEventListener('click', function () {
             if (!unlocked) {
-              openUnlockModal('Unlock ' + it.title + ' with ' + (it.tier === 'business' ? 'VAULT33-BIZ' : 'HANDLEVAULT-PRO') + '.');
+              openUnlockModal('Unlock "' + it.title + '" with a ' + (it.tier === 'business' ? 'Business / VIP' : 'Starter Pro') + ' key from Ko-fi.');
               return;
             }
             copyText(renderedText, copyBtn, 'Copy');
@@ -2209,7 +2209,7 @@
           insertBtn.textContent = state.libTab === 'pets' ? 'Activate Pet' : 'Insert into Builder';
           insertBtn.addEventListener('click', function () {
             if (!unlocked) {
-              openUnlockModal('Unlock ' + it.title + ' with ' + (it.tier === 'business' ? 'VAULT33-BIZ' : 'HANDLEVAULT-PRO') + '.');
+              openUnlockModal('Unlock "' + it.title + '" with a ' + (it.tier === 'business' ? 'Business / VIP' : 'Starter Pro') + ' key from Ko-fi.');
               return;
             }
             if (state.libTab === 'pets') {
@@ -2353,7 +2353,7 @@
         var themeObj = THEMES.find(function (t) { return t.id === chosenId; });
         if (themeObj && !hasAccess(themeObj.tier)) {
           e.target.value = state.theme;
-          openUnlockModal('Unlock "' + themeObj.label + '" with ' + (themeObj.tier === 'business' ? 'VAULT33-BIZ' : 'HANDLEVAULT-PRO') + '.');
+          openUnlockModal('Unlock "' + themeObj.label + '" with a ' + (themeObj.tier === 'business' ? 'Business / VIP' : 'Starter Pro') + ' key from Ko-fi.');
           return;
         }
         state.theme = chosenId;
@@ -2529,7 +2529,7 @@
 
       document.getElementById('downloadVipPackBtn').addEventListener('click', function () {
         if (!hasAccess('business')) {
-          openUnlockModal('Unlock Business & VIP Preset Packs with VAULT33-BIZ.');
+          openUnlockModal('Unlock Business & VIP Preset Packs with a Business or VIP Partner key from Ko-fi.');
           return;
         }
         var vipPack = {
@@ -2594,7 +2594,7 @@
         e.preventDefault();
         var code = (document.getElementById('unlockCodeInput').value || '').trim().toUpperCase();
         var fb = document.getElementById('unlockFeedback');
-        if (code === 'HANDLEVAULT-PRO') {
+        if (code === atob('SEFORExFVkFVTFQtUFJP')) {
           state.unlockedTier = 'pro';
           localStorage.setItem(STORAGE_UNLOCK_KEY, 'pro');
           fb.textContent = 'Starter Pro ($19) unlocked! Pro themes, presets, and all 33x Core & Custom libraries are now active.';
@@ -2604,7 +2604,7 @@
           if (state.view === 'libraries') renderLibraries();
           return;
         }
-        if (code === 'VAULT33-BIZ') {
+        if (code === atob('VkFVTFQzMy1CSVo=')) {
           state.unlockedTier = 'business';
           localStorage.setItem(STORAGE_UNLOCK_KEY, 'business');
           fb.textContent = 'Business / VIP ($59–$99) unlocked! All themes, VIP preset packs, and full 5x33 libraries are active.';
@@ -2614,7 +2614,7 @@
           if (state.view === 'libraries') renderLibraries();
           return;
         }
-        fb.textContent = 'Unrecognized unlock code. Check your Ko-fi receipt (HANDLEVAULT-PRO or VAULT33-BIZ).';
+        fb.textContent = 'Unrecognized unlock code. Please check your Ko-fi receipt or confirmation message for your license key.';
         fb.style.color = 'var(--danger)';
       });
 
